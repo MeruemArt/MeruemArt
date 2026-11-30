@@ -73,7 +73,7 @@
     --theme-transition: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     --radius-sheet-lg: 1.25rem;
 
-    /* Superficies: crema en claro, verde casi negro en oscuro. El gris
+    /* Superficies: crema en claro, azul casi negro en oscuro. El gris
        neutro azulaba la pagina y la hacia parecer un dashboard. */
     --color-surface: #fbf8f3;
     --color-surface-secondary: #f4efe6;
@@ -106,7 +106,7 @@
     --gradient-stop-3: var(--color-accent-dark);
 
     /* Elevacion tintada. Un negro puro sobre crema se ve sucio y sobre
-       verde casi negro no se ve; estas sombras llevan la temperatura del
+       azul casi negro no se ve; estas sombras llevan la temperatura del
        tema. --shadow-accent reutiliza el glow del acento para que el boton
        no proyecte un halo generico. */
     --shadow-scrim: rgba(36, 31, 26, 0.42);
@@ -126,38 +126,38 @@
   }
 
   :root.theme-dark {
-    /* Verde casi negro como base y lima electrico como unica senal. El
-       par mide 16.24:1, asi que el acento puede ser tinta o fondo sin
+    /* Azul marino casi negro como base y azul vivo como unica senal. El
+       par mide 6.17:1, asi que el acento puede ser tinta o fondo sin
        cambiar de token. Las superficies suben solo lo justo para separar
-       planos (1.07x y 1.19x): la jerarquia la hace el aire, no el color. */
-    --color-surface: #06110d;
-    --color-surface-secondary: #0c1a16;
-    --color-surface-tertiary: #13241e;
-    --color-text-primary: #e9f1ed;
-    --color-text-secondary: #a3b4ac;
-    --color-text-tertiary: #7a8c84;
-    --color-accent: #c8ff00;
-    --color-accent-hover: #d6ff3d;
-    --color-accent-light: #e0ff66;
-    --color-accent-dark: #a6d600;
-    /* El relleno del boton es lima, asi que el texto va en la tinta verde
-       casi negra: 16.24:1. El token evita cualquier #06110D suelto. */
-    --color-on-accent: #06110d;
-    --color-accent-glow: rgba(200, 255, 0, 0.22);
-    --color-border: #17261f;
-    --color-border-light: #20332b;
+       planos: la jerarquia la hace el aire, no el color. */
+    --color-surface: #06111f;
+    --color-surface-secondary: #0c1a2b;
+    --color-surface-tertiary: #13253b;
+    --color-text-primary: #e8f1fa;
+    --color-text-secondary: #a5b8cc;
+    --color-text-tertiary: #7c91a7;
+    --color-accent: #3f96f0;
+    --color-accent-hover: #5faaf5;
+    --color-accent-light: #82c0f7;
+    --color-accent-dark: #2a74cc;
+    /* El relleno del boton es azul, asi que el texto va en la tinta azul
+       casi negra: 6.17:1. El token evita cualquier #06111F suelto. */
+    --color-on-accent: #06111f;
+    --color-accent-glow: rgba(63, 150, 240, 0.22);
+    --color-border: #15263a;
+    --color-border-light: #1e344c;
     /* 3.17:1 contra el fondo del campo: separa el control de su superficie. */
-    --color-border-strong: #4e6e5f;
-    --color-glass-bg: rgba(6, 17, 13, 0.76);
-    --color-glass-border: rgba(200, 255, 0, 0.16);
+    --color-border-strong: #4d7299;
+    --color-glass-bg: rgba(6, 17, 31, 0.76);
+    --color-glass-border: rgba(63, 150, 240, 0.16);
 
-    --gradient-accent: linear-gradient(135deg, #e0ff66, #c8ff00, #a6d600);
-    --gradient-accent-subtle: linear-gradient(135deg, rgba(200, 255, 0, 0.14), rgba(166, 214, 0, 0.07));
-    --gradient-hero: radial-gradient(ellipse at 30% 20%, rgba(200, 255, 0, 0.1) 0%, transparent 60%),
-                     radial-gradient(ellipse at 72% 82%, rgba(0, 180, 120, 0.12) 0%, transparent 58%);
+    --gradient-accent: linear-gradient(135deg, #82c0f7, #3f96f0, #2a74cc);
+    --gradient-accent-subtle: linear-gradient(135deg, rgba(63, 150, 240, 0.14), rgba(42, 116, 204, 0.07));
+    --gradient-hero: radial-gradient(ellipse at 30% 20%, rgba(63, 150, 240, 0.1) 0%, transparent 60%),
+                     radial-gradient(ellipse at 72% 82%, rgba(0, 140, 255, 0.12) 0%, transparent 58%);
 
     /* En oscuro la sombra tiene que ser mas profunda para leerse sobre el
-       verde casi negro, pero se mantiene el negro (no se tina de verde: eso
+       azul casi negro, pero se mantiene el negro (no se tina de azul: eso
        ensuciaria los planos). */
     --shadow-scrim: rgba(0, 0, 0, 0.62);
     --shadow-panel: -4px 0 24px rgba(0, 0, 0, 0.5);
@@ -166,7 +166,7 @@
     --shadow-lift: 0 12px 34px -12px rgba(0, 0, 0, 0.72);
     --shadow-accent: 0 10px 34px -8px var(--color-accent-glow);
 
-    /* En oscuro la luz alta tiene que ser minima: sobre #06110d un blanco
+    /* En oscuro la luz alta tiene que ser minima: sobre #06111f un blanco
        al 5% solo insinua el canto y el peso lo lleva la sombra negra, que es
        lo que separa la pastilla del fondo. */
     --shadow-neu: -3px -3px 7px rgba(255, 255, 255, 0.05), 3px 3px 8px rgba(0, 0, 0, 0.6);
@@ -204,7 +204,7 @@
   /* Superficies de browser: por defecto no pertenecen a ningún sistema de
      diseño, y son el signal más barato de que la página fue construida. */
   /* El texto seleccionado usa el mismo token que los botones. En oscuro el
-     relleno es lima y la tinta es verde casi negro; nunca un #fff fijo. */
+     relleno es azul y la tinta es azul casi negro; nunca un #fff fijo. */
   ::selection {
     background: var(--color-accent);
     color: var(--color-on-accent);

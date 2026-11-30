@@ -98,7 +98,7 @@
 </style>
 </head>
 <body>
-<p class="updated">Last updated in Oct 2026</p>
+<p class="updated">Last updated in Nov 2026</p>
 
 <header>
   <h1>Luis Carlos Arteaga Espitia</h1>
@@ -110,7 +110,7 @@
 
 <h2>Summary</h2>
 <p>
-DevOps Engineer con más de 4 años de experiencia en Infrastructure as Code (IaC), CI/CD y seguridad cloud en AWS y Azure DevOps. Experto en diseño de plantillas CI/CD parametrizadas (Angular, Next.js, .NET/ECS, EKS, Python/SAM, PHP, IA con AgentCore y SQL), integración de herramientas DevSecOps (Veracode, Trivy, SonarCloud), y automatización de procesos operativos con PowerShell. Historial comprobado resolviendo vulnerabilidades críticas de seguridad en AWS, diseñando arquitecturas multi-región resilientes, estandarizando pipelines y reduciendo carga operativa mediante automatización de Work Items en Azure DevOps. Enfoque en estandarización, optimización de recursos cloud, y mejora continua de calidad de código.
+DevOps Engineer con más de 4 años de experiencia en Infrastructure as Code (IaC), CI/CD y seguridad cloud en AWS y Azure DevOps. Experto en diseño de plantillas CI/CD parametrizadas (Angular, .NET/EKS/ECS, Next.js, PHP, SQL, Python/AgentCore), integración de herramientas DevSecOps (Veracode, Trivy, SonarCloud, SBOM), y automatización de procesos operativos con PowerShell. Historial comprobado resolviendo vulnerabilidades críticas de seguridad en AWS, diseñando arquitecturas multi-región resilientes, estandarizando pipelines y reduciendo carga operativa mediante automatización de Work Items en Azure DevOps. Enfoque en estandarización, optimización de recursos cloud, y mejora continua de calidad de código.
 </p>
 
 <h2>Experience</h2>
@@ -120,14 +120,13 @@ DevOps Engineer con más de 4 años de experiencia en Infrastructure as Code (Ia
     <span class="entry-meta">Bogotá, Colombia &nbsp;·&nbsp; Mar 2026 – present</span>
   </div>
   <ul>
-    <li>Diseñé e implementé 8 plantillas CI/CD parametrizadas (Angular, Next.js, .NET/ECS, EKS, Python/SAM, PHP, IA con AgentCore y SQL) en Azure DevOps YAML, estandarizando el pipeline de software para toda la organización y eliminando cientos de líneas de código duplicado entre proyectos.</li>
+    <li>Diseñé e implementé plantillas CI/CD parametrizadas (Angular, .NET/EKS, Next.js, ECS, PHP, SQL, Python/AgentCore) en Azure DevOps YAML, estandarizando el pipeline de software para toda la organización y eliminando cientos de líneas de código duplicado entre proyectos.</li>
     <li>Integré herramientas DevSecOps (Veracode SAST, Trivy SCA, SonarCloud, SBOM) en todos los pipelines, automatizando la detección temprana de vulnerabilidades y mejorando la postura de seguridad en el ciclo de desarrollo.</li>
-    <li>Construí el pipeline de CD de Python sobre AWS SAM y Lambda, con resolución de dependencias (uv), pruebas unitarias (pytest) y verificación de estilo (flake8) ejecutadas antes de cada despliegue.</li>
     <li>Desarrollé un sistema de 12 scripts PowerShell que automatiza el ciclo de vida completo de Work Items en Azure DevOps (creación, transición de estados, validación de tiempos con festivos colombianos, comentarios y monitoreo post-despliegue), reduciendo significativamente la carga operativa manual del equipo de operaciones.</li>
-    <li>Diseñé y propuse una arquitectura CD moderna basada en YAML para despliegues en EKS, reemplazando Release Pipelines clásicos y cubriendo el ciclo completo: namespaces, Fargate, service accounts, deployments, ingress y health checks.</li>
-    <li>Automaticé los despliegues en EKS (Fargate) y ECS sobre imágenes en ECR, asumiendo roles entre cuentas de AWS para separar los entornos y conservar la trazabilidad de cada promoción.</li>
+    <li>Diseñé y propuse una arquitectura CD moderna basada en YAML para despliegues en EKS y ECS, reemplazando Release Pipelines clásicos y cubriendo el ciclo completo: namespaces, Fargate, service accounts, deployments, ingress, health checks y empaquetado de artefactos drop.</li>
+    <li>Refactoricé el job de Veracode para soportar múltiples rutas de proyecto y generar automáticamente configmap.yml/secrets.yml desde appsettings.json o .env (con detección case-insensitive, normalización a envFrom, claves de baul y limpieza de temporales), habilitando despliegues consistentes en EKS.</li>
     <li>Implementé validación automatizada de variables entre entornos (Desarrollo, QA, Producción) detectando desviaciones de configuración antes de cada despliegue, previniendo errores por configuraciones inconsistentes.</li>
-    <li>Estandaricé el versionado del código con etiquetas semánticas en Git y un orquestador de despliegue de esquemas SQL, llevando la migración de base de datos al mismo pipeline que el código de aplicación.</li>
+    <li>Optimicé SonarCloud (limpieza de node_modules, rutas explícitas de cobertura, reintentos y exclusiones) y el empaquetado de artefactos drop para ECS/EKS, resolviendo fallos de cobertura 0, JSON inválido y anidamiento de carpetas.</li>
     <li>Definí umbrales de calidad (Quality Gates) en SonarCloud con 3 niveles (A, B, C) y configuré cobertura de pruebas con Coverlet + ReportGenerator, estableciendo estándares de calidad de código medibles para todos los proyectos.</li>
   </ul>
 </div>
@@ -189,11 +188,11 @@ DevOps Engineer con más de 4 años de experiencia en Infrastructure as Code (Ia
 <h2>Skills</h2>
 
 <dl class="skills">
-  <div><dt>Cloud and Infrastructure:</dt> <dd>AWS (CloudFormation, Lambda, Step Functions, ECS/ECR, Fargate, EKS, EC2, S3, DynamoDB, EventBridge, Systems Manager, Batch, Glue, Athena), Multi-Region Architecture, Disaster Recovery</dd></div>
-  <div><dt>DevOps and CI/CD:</dt> <dd>Azure DevOps Pipelines, AWS CLI, AWS SAM, AWS CDK, Git, Docker, Infrastructure as Code (IaC), plantillas CI/CD parametrizadas (Angular, Next.js, .NET, PHP, Python)</dd></div>
-  <div><dt>Security and Compliance:</dt> <dd>AWS Security Hub, Inspector, KMS, SSL/TLS, Veracode SAST, Trivy SCA, SBOM, SonarCloud, SonarQube, Vulnerability Management</dd></div>
+  <div><dt>Cloud and Infrastructure:</dt> <dd>AWS (CloudFormation, Lambda, Step Functions, ECS, EKS, Fargate, EC2, S3, DynamoDB, EventBridge, Systems Manager, Batch, Glue, Athena), Kubernetes, Multi-Region Architecture, Disaster Recovery</dd></div>
+  <div><dt>DevOps and CI/CD:</dt> <dd>Azure DevOps Pipelines, AWS CLI, Git, Docker, SAM, CDK, Infrastructure as Code (IaC), Veracode, Trivy, SBOM, SonarCloud, Coverlet, ReportGenerator</dd></div>
+  <div><dt>Security and Compliance:</dt> <dd>AWS Security Hub, Inspector, KMS, SSL/TLS, SonarCloud, SonarQube, Vulnerability Management</dd></div>
   <div><dt>Monitoring and Observability:</dt> <dd>CloudWatch (Dashboards, Alarms, Logs, Agent), AWS X-Ray, Metrics Collection, Log Aggregation</dd></div>
-  <div><dt>Programming and Scripting:</dt> <dd>Python, PowerShell, YAML, JSON</dd></div>
+  <div><dt>Programming and Scripting:</dt> <dd>Python, Bash, PowerShell, YAML, JSON</dd></div>
   <div><dt>Databases and Storage:</dt> <dd>DynamoDB, S3, MySQL, Liquibase, Athena</dd></div>
   <div><dt>Soft Skills:</dt> <dd>Comunicación efectiva, resolución de problemas, trabajo en equipo, adaptabilidad, documentación técnica</dd></div>
 </dl>

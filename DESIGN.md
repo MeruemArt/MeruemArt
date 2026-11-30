@@ -1,6 +1,6 @@
 ---
 name: MeruemArt
-description: Personal site of Luis Arteaga, DevOps Engineer — a technical portfolio with a lime signal on a green-black base.
+description: Personal site of Luis Arteaga, DevOps Engineer — a technical portfolio with a blue signal on a navy base.
 colors:
   # Tema claro (intacto): crema + violeta.
   accent: "#6b3fc4"
@@ -16,20 +16,20 @@ colors:
   ink-faint: "#6b6154"
   hairline: "#e3dacb"
   hairline-soft: "#efe8dc"
-  # Tema oscuro (por defecto): verde casi negro + lima.
-  accent-on-dark: "#c8ff00"
-  accent-hover-on-dark: "#d6ff3d"
-  accent-light-on-dark: "#e0ff66"
-  accent-dark-on-dark: "#a6d600"
-  on-accent-dark: "#06110d"
-  green-black: "#06110d"
-  green-black-raised: "#0c1a16"
-  green-black-sunken: "#13241e"
-  ink-on-dark: "#e9f1ed"
-  ink-muted-on-dark: "#a3b4ac"
-  ink-faint-on-dark: "#7a8c84"
-  hairline-on-dark: "#17261f"
-  hairline-soft-on-dark: "#20332b"
+  # Tema oscuro (por defecto): azul marino casi negro + azul vivo.
+  accent-on-dark: "#3f96f0"
+  accent-hover-on-dark: "#5faaf5"
+  accent-light-on-dark: "#82c0f7"
+  accent-dark-on-dark: "#2a74cc"
+  on-accent-dark: "#06111f"
+  navy: "#06111f"
+  navy-raised: "#0c1a2b"
+  navy-sunken: "#13253b"
+  ink-on-dark: "#e8f1fa"
+  ink-muted-on-dark: "#a5b8cc"
+  ink-faint-on-dark: "#7c91a7"
+  hairline-on-dark: "#15263a"
+  hairline-soft-on-dark: "#1e344c"
 typography:
   display:
     fontFamily: "Space Grotesk Variable, system-ui, sans-serif"
@@ -74,7 +74,7 @@ spacing:
 
 Personal site de Luis Arteaga, ingeniero DevOps. La dirección es
 **técnica**: una persona y su trabajo medido, no un panel de métricas. La
-base verde casi negra y el lima como única señal, más una tipografía de
+base azul marino casi negra y el azul como única señal, más una tipografía de
 sistema (grotesca + sans + mono), sostienen ese carácter.
 
 ## Lo que sostiene el sistema
@@ -147,21 +147,21 @@ línea divisoria**. Cuatro rayas horizontales a la misma distancia leen como
 formulario. Las líneas se reservan para lo que de verdad es una lista
 (`.row`) y para el riel de metadatos.
 
-### 4. Superficies: base verde casi negra, señal lima
+### 4. Superficies: base azul marino casi negra, señal azul
 
 El gris neutro azulado (`#0a0a14`, `#f8f9fa`) hacía que la página se sintiera
-como un dashboard. El tema oscuro (por defecto) se apoya en un verde casi
-negro y el tema claro conserva la crema cálida:
+como un dashboard. El tema oscuro (por defecto) se apoya en un azul marino
+casi negro y el tema claro conserva la crema cálida:
 
 - claro: crema `#fbf8f3` → `#f4efe6` → `#ece4d7`
-- oscuro: verde casi negro `#06110d` → `#0c1a16` → `#13241e`
+- oscuro: azul marino `#06111f` → `#0c1a2b` → `#13253b`
 
-Las superficies oscuras suben solo lo justo para separar planos (1.07× y
-1.19×): la jerarquía la hace el aire, no el color. El lima `#c8ff00` es la
-única señal; nunca es la superficie.
+Las superficies oscuras suben solo lo justo para separar planos: la jerarquía
+la hace el aire, no el color. El azul `#3f96f0` es la única señal; nunca es
+la superficie.
 
 La profundidad sale de elevaciones con tinte, no de negro puro: un negro
-puro se ve sucio sobre crema e invisible sobre verde casi negro, así que las
+puro se ve sucio sobre crema e invisible sobre azul casi negro, así que las
 sombras viven como tokens que cambian con el tema (`--shadow-card`,
 `--shadow-lift`, `--shadow-accent`). El hover de fila hunde el plano en
 `--color-surface-secondary` y deja aflorar una barra de acento de 2px como
@@ -175,10 +175,10 @@ token (`--color-on-accent`) para que no se deshaga:
 
 - **En claro**, el relleno del botón es violeta profundo (`#7a4bd0` →
   `#5c33ac`) y el texto va en blanco. Peor parada: **5.61:1**.
-- **En oscuro**, el relleno es lima `#c8ff00` y el texto pasa a la tinta
-  verde casi negra `#06110d`. El par mide **16.24:1** de sobra.
+- **En oscuro**, el relleno es azul `#3f96f0` y el texto pasa a la tinta
+  azul casi negra `#06111f`. El par mide **6.17:1** de sobra.
 
-El lima y el verde casi negro son el par principal: 16.24:1, así que el
+El azul y el azul casi negro son el par principal: 6.17:1, así que el
 acento puede ser tinta (enlaces, `aria-current`) o relleno (botones) sin
 cambiar de token. La regla que antes evitaba blanco sobre lavanda se
 mantiene: **el texto sobre el acento siempre es `var(--color-on-accent)`**,
@@ -194,7 +194,7 @@ Dos, y las dos son ambiente: nunca informa y nunca sostiene texto.
 - **Luz de borde** (`BackgroundPattern.astro`). Cuatro elipses con
   `blur(40px)` que suben escalonadas detrás del patrón de números, en los dos
   bordes. El color sale de `--color-accent-glow`, que ya trae el alfa por tema
-  (violeta `0.28` en claro, lima `0.22` en oscuro): un solo token para dos
+  (violeta `0.28` en claro, azul `0.22` en oscuro): un solo token para dos
   climas. El pico de opacidad es `0.85` en claro y `0.7` en oscuro — se ve que
   está, no grita.
 - **Capa estacional**. Nevada, regalos y trineo (`SnowEffect.astro` y
@@ -212,7 +212,7 @@ los dos juntos gana Navidad.
 
 1. **Nada de gradiente sobre texto.** El acento es un color sólido.
 2. **Los botones nunca llevan un color de texto fijo**: siempre
-   `var(--color-on-accent)`. En oscuro la tinta sobre lima es `#06110d`.
+   `var(--color-on-accent)`. En oscuro la tinta sobre azul es `#06111f`.
 3. **El estado activo de navegación se marca con subrayado**, no con fondo.
    Un tinte de acento de fondo bajaba el texto a ~1.8:1 en oscuro.
 4. **La prosa se topa a `66ch`.** Medido: 41–79 caracteres por línea.

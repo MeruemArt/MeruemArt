@@ -6,6 +6,7 @@ import WhatsAppButton from "../components/WhatsAppButton.astro";
 import { Image } from "astro:assets";
 import portraitImg from "../assets/portrait.webp";
 import cobisLogo from "../assets/cobis.svg";
+import interrapidisimoLogo from "../assets/interrapidisimo.svg";
 
 /* El registro cuantificado. Cada cifra sale de /about/, donde ya está
    publicada y es verificable. No se infla ni se redondea. */
@@ -14,9 +15,9 @@ const CV = "/assets/Luis_Carlos_Arteaga_Espitia_CV.pdf";
 const resultados = [
   {
     area: "Estandarización",
-    cifra: "8 plantillas CI/CD para todo el portafolio",
+    cifra: "Plantillas CI/CD para todo el portafolio",
     detalle:
-      "Azure DevOps parametrizado para Angular, Next.js, PHP, .NET (ECS/EKS), Python serverless (SAM), IA (AgentCore) y SQL, con DevSecOps (Veracode, Trivy, SonarCloud) en todos los pipelines.",
+      "Azure DevOps parametrizado para Angular, .NET/EKS/ECS, Next.js, PHP, SQL y Python/AgentCore, con DevSecOps (Veracode, Trivy, SonarCloud, SBOM) en todos los pipelines.",
   },
   {
     area: "Seguridad",
@@ -196,13 +197,22 @@ const stack = [
       <section class="block mentions">
         <h2 class="block-title">Menciones</h2>
         <div class="mentions-body">
-          <Image
-            src={cobisLogo}
-            alt="Cobis"
-            width={808}
-            height={153}
-            class="cobis-logo"
-          />
+          <div class="mention-logos">
+            <Image
+              src={cobisLogo}
+              alt="Cobis Topaz"
+              width={808}
+              height={153}
+              class="cobis-logo"
+            />
+            <Image
+              src={interrapidisimoLogo}
+              alt="Inter Rapidisimo"
+              width={584}
+              height={164}
+              class="inter-logo"
+            />
+          </div>
           <p class="mentions-text">
             He tenido la suerte de recibir elogios por mi trabajo en varias
             publicaciones.
@@ -299,10 +309,24 @@ const stack = [
     gap: 1.25rem;
   }
 
-  .cobis-logo {
+  .mention-logos {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 2rem;
+  }
+
+  .cobis-logo,
+  .inter-logo {
     width: min(200px, 55vw);
     height: auto;
     opacity: 0.75;
+  }
+
+  /* El logo de Inter Rapidisimo es negro: sin esto desaparece sobre el fondo
+     oscuro del tema. */
+  :global(.theme-dark) .inter-logo {
+    filter: invert(1);
   }
 
   .mentions-text {
