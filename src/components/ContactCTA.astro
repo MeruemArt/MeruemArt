@@ -1,0 +1,314 @@
+---
+const WHATSAPP =
+  "https://wa.me/573186405618?text=Hola%20Luis.%20Vi%20tu%20p%C3%A1gina%2C%20me%20interesa%20contactarte%20%F0%9F%91%A8%F0%9F%8F%BB%E2%80%8D%F0%9F%92%BB.";
+const CV = "/assets/Luis_Carlos_Arteaga_Espitia_CV.pdf";
+---
+
+<section class="section contact" id="contacto" data-rail="Contacto">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div class="contact-main">
+        <h2 class="section-title">Hablemos</h2>
+        <p class="contact-lede">
+          Cuéntame qué tienes que desplegar y lo revisamos. WhatsApp es el
+          canal más rápido; si prefieres dejar tu proyecto por escrito, el
+          formulario queda al lado.
+        </p>
+        <div class="contact-actions">
+          <a class="btn btn-primary" href={WHATSAPP} target="_blank" rel="noopener">
+            Escríbeme por WhatsApp
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7M9 7h8v8"></path>
+            </svg>
+          </a>
+          <a class="btn btn-ghost" href={CV} download>Descargar currículum</a>
+        </div>
+      </div>
+
+      <details class="contact-panel">
+        <summary class="panel-summary">
+          <span class="panel-summary-text">
+            <span class="mono panel-summary-label">Canal escrito</span>
+            <span class="panel-summary-title">Prefiero el formulario</span>
+          </span>
+          <span class="panel-chevron" aria-hidden="true"></span>
+        </summary>
+
+        <form
+          data-netlify="true"
+          name="contacto"
+          method="post"
+          class="contact-form"
+          data-contact-form
+        >
+          <input type="hidden" name="form-name" value="contacto" />
+          <p class="form-honeypot" aria-hidden="true">
+            <label>No dejes esto vacío: <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+          </p>
+
+          <div class="form-row">
+            <p class="form-field">
+              <label class="form-label" for="contact-name">Tu nombre</label>
+              <input
+                type="text"
+                id="contact-name"
+                name="name"
+                autocomplete="name"
+                required
+                class="form-input"
+              />
+            </p>
+            <p class="form-field">
+              <label class="form-label" for="contact-email">Tu correo</label>
+              <input
+                type="email"
+                id="contact-email"
+                name="email"
+                autocomplete="email"
+                required
+                class="form-input"
+              />
+            </p>
+          </div>
+
+          <p class="form-field">
+            <label class="form-label" for="contact-message">Tu mensaje</label>
+            <textarea
+              id="contact-message"
+              name="message"
+              required
+              rows="4"
+              class="form-input form-textarea"
+            ></textarea>
+          </p>
+
+          <button type="submit" class="btn btn-primary submit-btn" data-submit>
+            <span data-submit-label>Enviar mensaje</span>
+          </button>
+
+          <p class="form-status" role="status" aria-live="polite" data-status></p>
+        </form>
+      </details>
+    </div>
+  </div>
+</section>
+
+<script>
+  function bindContactForm() {
+    const form = document.querySelector<HTMLFormElement>("[data-contact-form]");
+    if (!form || form.dataset.bound === "true") return;
+
+    const status = form.querySelector<HTMLElement>("[data-status]");
+    const submit = form.querySelector<HTMLButtonElement>("[data-submit]");
+    const label = form.querySelector<HTMLElement>("[data-submit-label]");
+    if (!status || !submit || !label) return;
+
+    form.dataset.bound = "true";
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const original = label.textContent;
+      submit.disabled = true;
+      label.textContent = "Enviando…";
+      status.textContent = "";
+
+      try {
+        const response = await fetch("/", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams(new FormData(form) as any).toString(),
+        });
+        if (!response.ok) throw new Error(String(response.status));
+
+        form.reset();
+        label.textContent = "Mensaje enviado";
+        status.textContent =
+          "Gracias. Te respondo por correo, normalmente en menos de un día hábil.";
+      } catch {
+        label.textContent = original ?? "Enviar mensaje";
+        status.textContent =
+          "No pude enviar el mensaje. Escríbeme por WhatsApp o intenta de nuevo.";
+      } finally {
+        submit.disabled = false;
+      }
+    });
+  }
+
+  bindContactForm();
+</script>
+
+<style>
+  .contact-grid {
+    display: grid;
+    gap: 2rem clamp(2rem, 6vw, 4.5rem);
+    align-items: start;
+  }
+
+  .contact-lede {
+    max-width: 46ch;
+    margin-top: 1.25rem;
+    color: var(--ink-muted);
+    font-size: 1.06rem;
+    line-height: 1.7;
+  }
+
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1rem;
+    margin-top: 2rem;
+  }
+
+  .contact-panel {
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+    background: var(--bg-elev);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .panel-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.35rem;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .panel-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .panel-summary-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  .panel-summary-label {
+    color: var(--ink-faint);
+  }
+
+  .panel-summary-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+
+  .panel-chevron {
+    width: 0.55rem;
+    height: 0.55rem;
+    flex: none;
+    border-right: 1.5px solid currentColor;
+    border-bottom: 1.5px solid currentColor;
+    color: var(--ink-muted);
+    transform: translateY(-0.15rem) rotate(45deg);
+    transition: transform 0.2s ease;
+  }
+
+  .contact-panel[open] .panel-chevron {
+    transform: translateY(0.1rem) rotate(225deg);
+  }
+
+  .panel-summary:hover .panel-summary-title {
+    color: var(--signal);
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0 1.35rem 1.35rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.35rem;
+  }
+
+  .form-row {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin: 0;
+    min-width: 0;
+  }
+
+  .form-label {
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .form-honeypot {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .form-input {
+    width: 100%;
+    padding: 0.7rem 0.85rem;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+    border-radius: 0.3rem;
+    color: var(--ink);
+    font-size: 0.95rem;
+    font-family: inherit;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  .form-input::placeholder {
+    color: var(--ink-faint);
+  }
+
+  .form-input:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+    border-color: var(--signal);
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 110px;
+  }
+
+  .submit-btn {
+    align-self: flex-start;
+  }
+
+  .submit-btn:disabled {
+    opacity: 0.7;
+    cursor: progress;
+  }
+
+  .form-status {
+    font-size: 0.88rem;
+    color: var(--ink-muted);
+  }
+
+  .form-status:empty {
+    display: none;
+  }
+
+  @media (min-width: 30em) {
+    .form-row {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  @media (min-width: 54em) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    }
+  }
+</style>

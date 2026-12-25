@@ -1,0 +1,65 @@
+---
+import "../styles/global.css";
+import "@fontsource-variable/space-grotesk/wght.css";
+import "@fontsource-variable/inter/opsz.css";
+import "@fontsource-variable/jetbrains-mono/wght.css";
+import spaceGroteskUrl from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
+import interUrl from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url";
+import jetbrainsMonoUrl from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Luis Arteaga — DevOps Engineer",
+  description = "DevOps Engineer en Colombia. Infraestructura bancaria, AWS, CI/CD y automatización con resultados medibles.",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL("/assets/og-image.png", Astro.site);
+---
+
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="generator" content={Astro.generator} />
+<meta name="description" content={description} />
+<meta name="color-scheme" content="dark light" />
+<meta name="theme-color" content="#060e17" />
+<title>{title}</title>
+<link rel="canonical" href={canonical} />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="es_CO" />
+<meta property="og:site_name" content="Luis Arteaga — DevOps Engineer" />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImage} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonical} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImage} />
+
+<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="apple-touch-icon" href="/assets/64x64.png" />
+<link rel="apple-touch-icon" sizes="128x128" href="/assets/128x128.png" />
+
+<link rel="preload" as="font" type="font/woff2" href={spaceGroteskUrl} crossorigin />
+<link rel="preload" as="font" type="font/woff2" href={interUrl} crossorigin />
+<link rel="preload" as="font" type="font/woff2" href={jetbrainsMonoUrl} crossorigin />
+
+<script is:inline>
+  (function () {
+    var theme = "dark";
+    try {
+      if (localStorage.getItem("theme") === "light") theme = "light";
+    } catch (e) {}
+    var root = document.documentElement;
+    root.classList.remove("theme-dark", "theme-light");
+    root.classList.add(theme === "dark" ? "theme-dark" : "theme-light");
+  })();
+</script>

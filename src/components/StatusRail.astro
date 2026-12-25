@@ -1,0 +1,139 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = "Inicio" } = Astro.props;
+---
+
+<div class="status-rail" aria-hidden="true" data-rail-default={label}>
+  <div class="wrap rail-inner">
+    <p class="rail-item rail-system">
+      <span class="led"></span>
+      sistema // nominal
+    </p>
+    <p class="rail-item rail-channel">tramo: <span data-rail-label>{label}</span></p>
+    <p class="rail-item rail-clock"><span data-rail-clock>--:--:--</span> cot</p>
+  </div>
+  <div class="rail-track"><span class="rail-progress" data-rail-progress></span></div>
+</div>
+
+<script>
+  function initStatusRail() {
+    const labelEl = document.querySelector<HTMLElement>("[data-rail-label]");
+    const clockEl = document.querySelector<HTMLElement>("[data-rail-clock]");
+    const progressEl = document.querySelector<HTMLElement>("[data-rail-progress]");
+    const defaultLabel =
+      document.querySelector<HTMLElement>(".status-rail")?.dataset.railDefault ?? "Inicio";
+    if (!labelEl || !clockEl || !progressEl) return;
+
+    const sections = Array.from(
+      document.querySelectorAll<HTMLElement>("[data-rail]"),
+    );
+
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+      progressEl.style.transform = `scaleX(${ratio})`;
+    };
+
+    const updateSection = () => {
+      if (!sections.length) {
+        labelEl.textContent = defaultLabel;
+        return;
+      }
+      const marker = window.scrollY + window.innerHeight * 0.35;
+      let current = defaultLabel;
+      for (const section of sections) {
+        if (section.offsetTop <= marker) {
+          current = section.dataset.rail ?? current;
+        }
+      }
+      labelEl.textContent = current;
+    };
+
+    const onScroll = () => {
+      updateProgress();
+      updateSection();
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    onScroll();
+
+    const formatter = new Intl.DateTimeFormat("es-CO", {
+      timeZone: "America/Bogota",
+      hour: "2-digit",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: false,
+    });
+    const tick = () => {
+      clockEl.textContent = formatter.format(new Date());
+    };
+    tick();
+    window.setInterval(tick, 1000);
+  }
+
+  initStatusRail();
+</script>
+
+<style>
+  .status-rail {
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 80;
+    background: var(--bg-elev);
+    border-top: 1px solid var(--line);
+    font-size: 0.68rem;
+  }
+
+  .rail-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 2rem;
+  }
+
+  .rail-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .rail-system {
+    color: var(--ink-muted);
+  }
+
+  .rail-channel span {
+    color: var(--signal);
+  }
+
+  .rail-track {
+    height: 2px;
+    background: transparent;
+  }
+
+  .rail-progress {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 0.1s linear;
+  }
+
+  @media (max-width: 34rem) {
+    .rail-clock {
+      display: none;
+    }
+  }
+</style>

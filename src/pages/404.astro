@@ -1,0 +1,75 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Página no encontrada | Luis Arteaga — DevOps Engineer"
+  description="La página que buscas no existe o cambió de dirección."
+  statusLabel="Error 404"
+>
+  <section class="not-found">
+    <div class="wrap not-found-inner">
+      <p class="not-found-signal mono">
+        <span class="led" aria-hidden="true"></span>
+        sistema // nodo no encontrado
+      </p>
+      <h1 class="not-found-title">
+        <span class="not-found-code">404</span>
+        Esta página no existe
+      </h1>
+      <p class="not-found-text">
+        El enlace puede estar roto o la dirección haber cambiado. Te dejo el
+        camino de vuelta.
+      </p>
+      <div class="not-found-actions">
+        <a class="btn btn-primary" href="/">Volver al inicio</a>
+        <a class="btn btn-ghost" href="/about/">Ver trayectoria</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: clamp(4rem, 12vw, 8rem);
+  }
+
+  .not-found-signal {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--critical);
+  }
+
+  .not-found-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1.25rem;
+    font-size: clamp(2rem, 4.5vw, 3.2rem);
+    letter-spacing: -0.035em;
+  }
+
+  .not-found-code {
+    font-family: var(--font-mono);
+    font-size: clamp(4rem, 12vw, 8rem);
+    font-weight: 600;
+    line-height: 0.9;
+    letter-spacing: -0.05em;
+    color: var(--accent);
+  }
+
+  .not-found-text {
+    max-width: 46ch;
+    margin-top: 1.25rem;
+    color: var(--ink-muted);
+    line-height: 1.7;
+  }
+
+  .not-found-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin-top: 2rem;
+  }
+</style>

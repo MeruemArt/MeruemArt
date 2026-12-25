@@ -1,0 +1,142 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ContactCTA from "../components/ContactCTA.astro";
+
+const images = Array.from(
+  { length: 9 },
+  (_, i) => `/assets/mentions/starmeup-${i + 1}.png`,
+);
+const pad = (n: number) => String(n).padStart(2, "0");
+---
+
+<BaseLayout
+  title="Menciones | Luis Arteaga — DevOps Engineer"
+  description="Reconocimientos y felicitaciones que ha recibido mi trabajo en prensa y publicaciones."
+  statusLabel="Menciones"
+>
+  <section class="mentions-hero">
+    <div class="wrap">
+      <h1 class="mentions-title">Menciones</h1>
+      <p class="mentions-lede">
+        Reconocimientos y felicitaciones que ha recibido mi trabajo en prensa
+        y publicaciones, con años de trayectoria en banca y logística.
+      </p>
+      <p class="mentions-count mono">
+        <span class="led" aria-hidden="true"></span>
+        {images.length} señales recibidas
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <ul class="signals">
+        {
+          images.map((src, i) => (
+            <li class="signal">
+              <div class="signal-bar mono">
+                <span>Señal {pad(i + 1)}</span>
+                <span class="signal-of">/ {pad(images.length)}</span>
+              </div>
+              <figure>
+                <img
+                  src={src}
+                  alt={`Mención ${i + 1} de ${images.length}`}
+                  width="610"
+                  height="360"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <ContactCTA />
+</BaseLayout>
+
+<style>
+  .mentions-hero {
+    padding-top: clamp(3rem, 7vw, 5.5rem);
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .mentions-title {
+    font-size: clamp(3rem, 7vw, 5rem);
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+
+  .mentions-lede {
+    max-width: 50ch;
+    margin-top: 1.4rem;
+    color: var(--ink-muted);
+    font-size: clamp(1.04rem, 1.5vw, 1.16rem);
+    line-height: 1.7;
+    text-wrap: pretty;
+  }
+
+  .mentions-count {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 1.5rem;
+    color: var(--ink-faint);
+  }
+
+  .signals {
+    display: grid;
+    gap: 1.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .signal {
+    border: 1px solid var(--line);
+    border-radius: 0.4rem;
+    background: var(--bg-elev);
+    overflow: hidden;
+    transition: border-color 0.18s ease, transform 0.18s ease;
+  }
+
+  .signal:hover {
+    border-color: var(--line-strong);
+    transform: translateY(-2px);
+  }
+
+  .signal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.6rem 0.85rem;
+    background: var(--bg-raise);
+    border-bottom: 1px solid var(--line);
+    color: var(--ink-muted);
+    font-size: 0.66rem;
+  }
+
+  .signal-of {
+    color: var(--ink-faint);
+  }
+
+  .signal figure {
+    margin: 0;
+  }
+
+  .signal img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  @media (min-width: 48em) {
+    .signals {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+  }
+</style>

@@ -35,7 +35,7 @@ That background is the claim. Tool lists are not. AWS, Python, Azure DevOps and 
 - **Contact:** WhatsApp `+57 318 640 5618` is the **primary** channel, reachable from a floating button on every page, with a script that swaps `web.whatsapp.com` for `api.whatsapp.com` on mobile agents. The Netlify form is the **secondary** channel and must never outshout the WhatsApp path.
 - **Editorial workflow:** the `work` Astro content collection (4 entries) plus `mentions` (9 images) and the CV PDF are the editable content surface. The CV is also embedded inline on the home page as a PDF viewer, not just linked.
 - **Fonts** are self-hosted `@fontsource` woff2 subsets, preloaded in `MainHead.astro`. No third-party font CDN at runtime.
-- **Theme:** light and dark both implemented via CSS custom properties with a `.theme-dark` custom variant; dark is the default. The theme toggle is a first-class control, not a nicety.
+- **Theme:** light and dark both implemented via CSS custom properties (`:root` dark tokens, `html.theme-light` overrides); dark is the default. The theme toggle is a first-class control, not a nicety.
 - **Language:** Spanish (Colombia) throughout. Audience geography is Bogotá / Montería. There is no English version and none is currently planned.
 - **Tone of voice:** professional, technical, and direct, using `tú` in calls to action ("¿Tienes un proyecto en mente?", "Ayudo a empresas a desplegar software más rápido"). Technical vocabulary is never translated or softened.
 
