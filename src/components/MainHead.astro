@@ -1,10 +1,6 @@
 ---
 import "../styles/global.css";
-import "@fontsource-variable/space-grotesk/wght.css";
-import "@fontsource-variable/inter/opsz.css";
 import "@fontsource-variable/jetbrains-mono/wght.css";
-import spaceGroteskUrl from "@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2?url";
-import interUrl from "@fontsource-variable/inter/files/inter-latin-opsz-normal.woff2?url";
 import jetbrainsMonoUrl from "@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2?url";
 
 interface Props {
@@ -26,7 +22,7 @@ const ogImage = new URL("/assets/og-image.png", Astro.site);
 <meta name="generator" content={Astro.generator} />
 <meta name="description" content={description} />
 <meta name="color-scheme" content="dark light" />
-<meta name="theme-color" content="#060e17" />
+<meta name="theme-color" content="#04070b" />
 <title>{title}</title>
 <link rel="canonical" href={canonical} />
 
@@ -48,8 +44,6 @@ const ogImage = new URL("/assets/og-image.png", Astro.site);
 <link rel="apple-touch-icon" href="/assets/64x64.png" />
 <link rel="apple-touch-icon" sizes="128x128" href="/assets/128x128.png" />
 
-<link rel="preload" as="font" type="font/woff2" href={spaceGroteskUrl} crossorigin />
-<link rel="preload" as="font" type="font/woff2" href={interUrl} crossorigin />
 <link rel="preload" as="font" type="font/woff2" href={jetbrainsMonoUrl} crossorigin />
 
 <script is:inline>

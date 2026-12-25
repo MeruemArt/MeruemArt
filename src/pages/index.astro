@@ -56,32 +56,28 @@ const resultados = [
   },
 ];
 
-const servicios = [
+const modulos = [
   {
-    herramienta: "Azure DevOps · CloudFormation",
+    archivo: "iac.tf",
     titulo: "Infraestructura como Código",
+    herramienta: "Azure DevOps · CloudFormation",
     detalle:
       "Diseño y despliegue de arquitecturas resilientes con plantillas CI/CD parametrizadas, environments replicables y promotion gates entre ramas.",
   },
   {
-    herramienta: "AWS",
+    archivo: "cloud.tf",
     titulo: "Arquitectura Cloud Native",
+    herramienta: "AWS",
     detalle:
       "Arquitectura y despliegue de soluciones escalables y seguras en AWS: landings, redes privadas, IAM con mínimo privilegio y observabilidad.",
   },
   {
-    herramienta: "Python · Bash · PowerShell",
+    archivo: "ci.sh",
     titulo: "Automatización y CI/CD",
+    herramienta: "Python · Bash · PowerShell",
     detalle:
       "Pipelines eficientes, integración DevSecOps y automatización de operaciones que reemplazan trabajo manual repetitivo por código testeable.",
   },
-];
-
-const tape = [
-  { valor: "RPO < 1 h", etiqueta: "Arquitectura multirregión" },
-  { valor: "40%", etiqueta: "Mejora en postura de seguridad" },
-  { valor: "USD 800/mes", etiqueta: "Ahorro en infraestructura cloud" },
-  { valor: "0% → 85%", etiqueta: "Cobertura de pruebas en Lambdas" },
 ];
 ---
 
@@ -91,478 +87,557 @@ const tape = [
   statusLabel="Inicio"
 >
   <section class="hero" data-rail="Inicio">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <h1 class="hero-name">
-          <span>Luis</span>
-          <span>Arteaga</span>
-        </h1>
-        <p class="hero-role">
-          <span class="role-mark" aria-hidden="true"></span>
-          DevOps Engineer
-        </p>
-        <p class="hero-lede">
-          Ayudo a empresas a desplegar software más rápido y sin errores
-          automatizando su infraestructura en la nube. Banca, logística y AWS
-          Well-Architected.
-        </p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href={WHATSAPP} target="_blank" rel="noopener">
-            Hablemos por WhatsApp
-            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7M9 7h8v8"></path>
-            </svg>
-          </a>
-          <a class="btn btn-ghost" href="#telemetria">Ver resultados</a>
+    <div class="wrap">
+      <div class="hero-shell">
+        <div class="terminal">
+          <div class="term-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="term-title">luis@meruemart — zsh — 120×34</span>
+            <span class="term-grow"></span>
+            <span>UTF-8</span>
+          </div>
+          <div class="term-body">
+            <p class="cmd"><span class="p">➜</span> <span class="d">~</span> <b>whoami --verbose</b></p>
+            <h1 class="who">Luis Arteaga <span>//</span></h1>
+            <p class="role-line">DevOps Engineer <span class="caret" aria-hidden="true"></span></p>
+            <p class="lede">
+              Ayudo a empresas a desplegar software más rápido y sin errores
+              automatizando su infraestructura en la nube. Banca, logística y
+              AWS Well-Architected.
+            </p>
+
+            <div class="run-cmd">
+              <p class="cmd"><span class="p">➜</span> <span class="d">~</span> <b>./contacto --canal whatsapp</b></p>
+              <div class="actions">
+                <a class="btn btn-primary" href={WHATSAPP} target="_blank" rel="noopener">
+                  Hablemos por WhatsApp
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7M9 7h8v8"></path>
+                  </svg>
+                </a>
+                <a class="btn btn-ghost" href="#resultados">Ver resultados ↓</a>
+              </div>
+            </div>
+
+            <p class="prompt-row">
+              <span class="p">➜</span> <span class="d">~</span>
+              <span>esperando tu próximo despliegue</span>
+              <span class="caret" aria-hidden="true"></span>
+            </p>
+          </div>
         </div>
+
+        <aside class="operator" aria-label="Ficha del operador">
+          <div class="op-head">
+            <span><b>Operador</b> // MT-001</span>
+            <span class="op-live"><span class="led" aria-hidden="true"></span> en línea</span>
+          </div>
+          <div class="op-photo">
+            <Image
+              src={portraitImg}
+              alt="Retrato de Luis Arteaga"
+              width={579}
+              height={577}
+              widths={[280, 420, 579]}
+              sizes="(max-width: 66em) 80vw, 380px"
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+              class="op-portrait"
+            />
+            <span class="op-tag">id: luis-arteaga</span>
+          </div>
+          <dl class="op-facts">
+            <div class="op-fact"><dt>rol</dt><dd>DevOps Engineer</dd></div>
+            <div class="op-fact"><dt>base</dt><dd>Bogotá / Montería</dd></div>
+            <div class="op-fact"><dt>foco</dt><dd>CI/CD · Cloud · Automatización</dd></div>
+            <div class="op-fact"><dt>sector</dt><dd>Banca y logística</dd></div>
+            <div class="op-fact"><dt>stack</dt><dd class="op-stack">AWS · Azure DevOps · Python · IaC</dd></div>
+          </dl>
+        </aside>
       </div>
-
-      <figure class="op-monitor">
-        <figcaption class="monitor-head">
-          <span class="mono">Operador</span>
-          <span class="monitor-id mono">MT-001 · <span class="monitor-live"><span class="led" aria-hidden="true"></span>en línea</span></span>
-        </figcaption>
-        <div class="monitor-screen">
-          <Image
-            src={portraitImg}
-            alt="Retrato de Luis Arteaga"
-            width={579}
-            height={577}
-            widths={[260, 400, 579]}
-            sizes="(max-width: 54em) 80vw, 420px"
-            loading="eager"
-            fetchpriority="high"
-            decoding="async"
-            class="monitor-portrait"
-          />
-        </div>
-        <dl class="monitor-facts">
-          <div>
-            <dt class="mono">Rol</dt>
-            <dd>DevOps Engineer</dd>
-          </div>
-          <div>
-            <dt class="mono">Base</dt>
-            <dd>Bogotá · Montería</dd>
-          </div>
-          <div>
-            <dt class="mono">Foco</dt>
-            <dd>CI/CD · Cloud · Automatización</dd>
-          </div>
-          <div>
-            <dt class="mono">Sector</dt>
-            <dd>Banca y logística</dd>
-          </div>
-        </dl>
-      </figure>
-    </div>
-
-    <div class="tape-wrap">
-      <ul class="wrap tape" aria-label="Resultados principales">
-        {
-          tape.map((item) => (
-            <li class="tape-item">
-              <span class="tape-value">{item.valor}</span>
-              <span class="tape-label mono">{item.etiqueta}</span>
-            </li>
-          ))
-        }
-      </ul>
     </div>
   </section>
 
-  <section class="section" id="telemetria" data-rail="Telemetría">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title">Resultados medidos en producción</h2>
-        <p class="section-note">
-          Banca y logística · detalle en <a class="text-link" href="/about/">Trayectoria</a>
-        </p>
+  <div class="wrap stack">
+    <section class="block" id="resultados" data-rail="Telemetría">
+      <div class="block-head">
+        <span><span class="p" style="color: var(--ok)">➜</span> <span style="color: var(--signal)">~</span> <b style="color: var(--ink); font-weight: 500">cat</b> ~/resultados.log</span>
+        <span class="r">7 registros · verificados en producción</span>
       </div>
-
       <ol class="log">
         {
           resultados.map((r) => (
             <li class="log-row">
-              <p class="log-area mono">{r.area}</p>
+              <span class="log-status">[OK]</span>
+              <span class="log-area">{r.area}</span>
               <div class="log-body">
-                <h3 class="log-title">{r.cifra}</h3>
+                <h2 class="log-title">{r.cifra}</h2>
                 <p class="log-detail">{r.detalle}</p>
               </div>
             </li>
           ))
         }
       </ol>
-    </div>
-  </section>
+    </section>
 
-  <section class="section" id="capacidades" data-rail="Capacidades">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title">Qué hago</h2>
-        <p class="section-note">De la infraestructura al pipeline</p>
+    <section class="block" id="capacidades" data-rail="Capacidades">
+      <div class="block-head">
+        <span><span style="color: var(--ok)">➜</span> <span style="color: var(--signal)">~</span> <b style="color: var(--ink); font-weight: 500">ls</b> ~/capacidades/</span>
+        <span class="r">3 módulos cargados</span>
       </div>
-
-      <ol class="channels">
+      <div class="mods">
         {
-          servicios.map((s) => (
-            <li class="channel">
-              <p class="channel-tool mono">{s.herramienta}</p>
-              <h3 class="channel-title">{s.titulo}</h3>
-              <p class="channel-detail">{s.detalle}</p>
-            </li>
+          modulos.map((m) => (
+            <article class="mod">
+              <p class="cmd"><span class="p">➜</span> cat {m.archivo}</p>
+              <h2 class="mod-title">{m.titulo}</h2>
+              <p class="mod-tool">{m.herramienta}</p>
+              <p class="mod-text">{m.detalle}</p>
+            </article>
           ))
         }
-      </ol>
-    </div>
-  </section>
+      </div>
+    </section>
 
-  <section class="section" id="menciones" data-rail="Menciones">
-    <div class="wrap mentions-grid">
-      <div>
-        <h2 class="section-title">Menciones</h2>
-        <p class="mentions-text">
-          He tenido la suerte de recibir elogios por mi trabajo en varias
-          publicaciones.
-        </p>
-        <a class="text-link" href="/mentions/">
-          Ver todas las menciones
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 12h14M13 6l6 6-6 6"></path>
-          </svg>
-        </a>
+    <section class="block" id="menciones" data-rail="Menciones">
+      <div class="block-head">
+        <span><span style="color: var(--ok)">➜</span> <span style="color: var(--signal)">~</span> <b style="color: var(--ink); font-weight: 500">ls</b> ~/menciones/</span>
+        <span class="r">9 señales · Cobis Topaz · Inter Rapidisimo</span>
       </div>
-      <div class="logos-panel">
-        <p class="mono logos-label">Reconocimientos en</p>
-        <div class="logos">
-          <Image src={cobisLogo} alt="Cobis Topaz" width={808} height={153} class="cobis-logo" />
-          <Image src={interrapidisimoLogo} alt="Inter Rapidisimo" width={584} height={164} class="inter-logo" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="cv" data-rail="Currículum">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title">Currículum</h2>
-        <p class="section-note">PDF · versión completa</p>
-      </div>
-      <div class="cv-frame">
-        <div class="cv-bar">
-          <span class="mono cv-file">Luis_Carlos_Arteaga_Espitia_CV.pdf</span>
-          <span class="cv-actions">
-            <a class="text-link" href={CV} target="_blank" rel="noopener">Abrir</a>
-            <a class="text-link" href={CV} download>Descargar</a>
-          </span>
-        </div>
-        <object
-          class="cv-object"
-          data={`${CV}#view=FitH`}
-          type="application/pdf"
-          aria-label="Currículum vitae de Luis Arteaga"
-        >
-          <p class="cv-fallback">
-            Tu navegador no muestra PDFs aquí.
-            <a class="text-link" href={CV} target="_blank" rel="noopener">Ábrelo en una pestaña nueva</a>.
+      <div class="mentions">
+        <div>
+          <h2 class="section-title mentions-title">Menciones</h2>
+          <p class="mentions-text">
+            He tenido la suerte de recibir elogios por mi trabajo en varias
+            publicaciones.
           </p>
-        </object>
+          <a class="text-link" href="/mentions/">
+            Ver todas las menciones
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14M13 6l6 6-6 6"></path>
+            </svg>
+          </a>
+        </div>
+        <div class="logos-panel">
+          <p class="mono logos-label">Reconocimientos en</p>
+          <div class="logos">
+            <Image src={cobisLogo} alt="Cobis Topaz" width={808} height={153} class="cobis-logo" />
+            <Image src={interrapidisimoLogo} alt="Inter Rapidisimo" width={584} height={164} class="inter-logo" />
+          </div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <section class="block" id="cv" data-rail="Currículum">
+      <div class="block-head">
+        <span><span style="color: var(--ok)">➜</span> <span style="color: var(--signal)">~</span> <b style="color: var(--ink); font-weight: 500">cat</b> ~/cv/Luis_Carlos_Arteaga_Espitia_CV.pdf</span>
+        <span class="cv-actions">
+          <a class="text-link" href={CV} target="_blank" rel="noopener">Abrir</a>
+          <a class="text-link" href={CV} download>Descargar</a>
+        </span>
+      </div>
+      <object
+        class="cv-object"
+        data={`${CV}#view=FitH`}
+        type="application/pdf"
+        aria-label="Currículum vitae de Luis Arteaga"
+      >
+        <p class="cv-fallback">
+          Tu navegador no muestra PDFs aquí.
+          <a class="text-link" href={CV} target="_blank" rel="noopener">Ábrelo en una pestaña nueva</a>.
+        </p>
+      </object>
+    </section>
+  </div>
 
   <ContactCTA />
 </BaseLayout>
 
 <style>
-  /* ── Hero: muro de control ─────────────────────────────── */
+  /* ── Hero: sesión de terminal ──────────────────────────── */
   .hero {
-    position: relative;
-    padding-top: clamp(3rem, 7vw, 5.5rem);
-    scroll-margin-top: 4.5rem;
+    padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  .hero-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 1.28fr) minmax(290px, 0.72fr);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    box-shadow: var(--shadow-panel);
     overflow: hidden;
   }
 
-  .hero::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(60% 70% at 82% 20%, color-mix(in srgb, var(--signal) 11%, transparent), transparent 70%),
-      radial-gradient(45% 60% at 8% 85%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 70%);
-    pointer-events: none;
-  }
-
-  .hero-grid {
-    position: relative;
-    display: grid;
-    gap: 2.5rem clamp(2rem, 6vw, 5rem);
-    align-items: end;
-  }
-
-  .hero-name {
+  .terminal {
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    font-size: clamp(3.4rem, 8.8vw, 6rem);
-    font-weight: 600;
-    line-height: 0.9;
-    letter-spacing: -0.04em;
-    text-transform: none;
   }
 
-  .hero-role {
-    display: inline-flex;
+  .term-bar {
+    display: flex;
     align-items: center;
-    gap: 0.65rem;
-    margin-top: 1.2rem;
-    font-family: var(--font-display);
-    font-size: clamp(1.25rem, 2.1vw, 1.55rem);
-    font-weight: 500;
-    letter-spacing: -0.02em;
+    gap: 0.75rem;
+    padding: 9px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel-2);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+  }
+
+  .dots {
+    display: inline-flex;
+    gap: 5px;
+  }
+
+  .dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--line-strong);
+  }
+
+  .term-title {
+    color: var(--ink-muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .term-grow {
+    flex: 1;
+  }
+
+  .term-body {
+    padding: 26px 28px 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .who {
+    margin: 10px 0 0;
+    font-size: clamp(2.2rem, 5vw, 4.4rem);
+    font-weight: 750;
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    color: var(--ink);
+  }
+
+  .who span {
+    color: var(--ink-faint);
+    font-weight: 400;
+  }
+
+  .role-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: clamp(1rem, 1.9vw, 1.35rem);
+    font-weight: 600;
+    letter-spacing: -0.01em;
     color: var(--accent);
   }
 
-  .role-mark {
-    display: inline-block;
-    width: 1.1rem;
-    height: 2px;
-    background: var(--accent);
-  }
-
-  .hero-lede {
-    max-width: 47ch;
-    margin-top: 1.15rem;
+  .lede {
+    max-width: 56ch;
+    margin-top: 18px;
     color: var(--ink-muted);
-    font-size: clamp(1.02rem, 1.4vw, 1.14rem);
-    line-height: 1.7;
-    text-wrap: pretty;
+    font-size: 0.9rem;
+    line-height: 1.75;
   }
 
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1rem;
-    margin-top: 2rem;
-  }
-
-  .op-monitor {
-    margin: 0;
-    padding: 0.8rem;
-    background: var(--bg-elev);
-    border: 1px solid var(--line-strong);
-    border-radius: 0.45rem;
-    box-shadow: var(--shadow-panel);
-  }
-
-  .monitor-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0 0.15rem 0.65rem;
+  .lede::before {
+    content: "# ";
     color: var(--ink-faint);
   }
 
-  .monitor-id {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    color: var(--ink-muted);
+  .run-cmd {
+    margin-top: 24px;
   }
 
-  .monitor-live {
-    display: inline-flex;
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 0.35rem;
+    gap: 10px 12px;
+    margin-top: 10px;
+  }
+
+  .prompt-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px dashed var(--line);
+    color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+  }
+
+  .prompt-row .p {
     color: var(--ok);
   }
 
-  .monitor-screen {
-    position: relative;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    border-radius: 0.25rem;
-    background: var(--bg-raise);
+  .prompt-row .d {
+    color: var(--signal);
   }
 
-  .monitor-screen::after {
+  /* ── Panel del operador ────────────────────────────────── */
+  .operator {
+    border-left: 1px solid var(--line);
+    background: linear-gradient(180deg, var(--panel-3), var(--panel-2));
+    display: flex;
+    flex-direction: column;
+  }
+
+  .op-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  .op-head b {
+    color: var(--ink);
+    font-weight: 600;
+  }
+
+  .op-live {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--ok);
+  }
+
+  .op-photo {
+    position: relative;
+    margin: 16px 16px 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 3px;
+    overflow: hidden;
+    background: var(--bg-raise);
+    height: clamp(230px, 24vw, 340px);
+  }
+
+  .op-portrait {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+    filter: saturate(0.84) contrast(1.05);
+  }
+
+  .op-photo::after {
     content: "";
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(180deg, color-mix(in srgb, var(--signal) 9%, transparent), transparent 45%),
-      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 4px);
+      linear-gradient(180deg, color-mix(in srgb, var(--signal) 10%, transparent), transparent 38%, rgba(4, 7, 11, 0.55) 100%),
+      repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 4px);
     pointer-events: none;
   }
 
-  .monitor-portrait {
-    display: block;
-    width: 100%;
-    aspect-ratio: 579 / 577;
-    object-fit: cover;
-    object-position: top;
+  html.theme-light .op-photo::after {
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--signal) 8%, transparent), transparent 38%),
+      repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0 1px, transparent 1px 4px);
   }
 
-  .monitor-facts {
+  .op-tag {
+    position: absolute;
+    left: 10px;
+    bottom: 10px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 4px 8px;
+    background: rgba(4, 7, 11, 0.82);
+    border: 1px solid #2a3a48;
+    border-radius: 2px;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #e9eff5;
+  }
+
+  .op-facts {
+    margin: 14px 16px 16px;
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0.8rem 1rem;
-    margin: 0.85rem 0 0;
-    padding: 0 0.15rem 0.15rem;
+    flex: 1;
+    align-content: start;
   }
 
-  .monitor-facts dt {
-    color: var(--ink-faint);
-    font-size: 0.66rem;
-  }
-
-  .monitor-facts dd {
-    margin: 0.2rem 0 0;
-    color: var(--ink);
-    font-size: 0.88rem;
-    line-height: 1.4;
-  }
-
-  .tape-wrap {
-    position: relative;
-    margin-top: clamp(2.75rem, 6vw, 4.5rem);
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
-    background: var(--bg-elev);
-  }
-
-  .tape {
+  .op-fact {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    margin-block: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .tape-item {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    padding: 1.1rem 1rem 1.1rem 0;
+    grid-template-columns: 4.75rem minmax(0, 1fr);
+    gap: 10px;
+    padding: 8px 0;
     border-top: 1px solid var(--line);
+    font-size: 0.76rem;
   }
 
-  .tape-item:nth-child(-n + 2) {
+  .op-fact:first-child {
     border-top: 0;
   }
 
-  .tape-item:nth-child(even) {
-    padding-left: 1rem;
-    border-left: 1px solid var(--line);
+  .op-fact dt {
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.66rem;
+    padding-top: 2px;
   }
 
-  .tape-value {
-    font-family: var(--font-display);
-    font-size: clamp(1.15rem, 2vw, 1.45rem);
-    font-weight: 600;
-    letter-spacing: -0.02em;
+  .op-fact dd {
+    margin: 0;
     color: var(--ink);
   }
 
-  .tape-label {
-    color: var(--ink-faint);
-    font-size: 0.64rem;
-    letter-spacing: 0.06em;
+  .op-stack {
+    color: var(--signal) !important;
   }
 
-  /* ── Telemetría: registro de resultados ────────────────── */
+  /* ── Bloques de registro ───────────────────────────────── */
+  .stack {
+    padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
   .log {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-bottom: 1px solid var(--line);
   }
 
   .log-row {
     display: grid;
-    grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr);
-    gap: 0.5rem 2.5rem;
-    padding-block: 1.45rem;
+    grid-template-columns: 2.6rem 10.5rem minmax(0, 1fr);
+    gap: 4px 1rem;
+    padding: 14px 18px;
     border-top: 1px solid var(--line);
+    align-items: start;
+  }
+
+  .log-row:first-child {
+    border-top: 0;
+  }
+
+  .log-status {
+    color: var(--ok);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    padding-top: 3px;
   }
 
   .log-area {
-    color: var(--signal);
-    padding-top: 0.35rem;
+    color: var(--accent);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    padding-top: 4px;
   }
 
   .log-title {
-    font-size: clamp(1.15rem, 2vw, 1.45rem);
-    letter-spacing: -0.025em;
-    line-height: 1.2;
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: -0.015em;
+    line-height: 1.4;
   }
 
   .log-detail {
-    max-width: 68ch;
-    margin-top: 0.45rem;
+    margin-top: 5px;
     color: var(--ink-muted);
-    font-size: 0.95rem;
-    line-height: 1.68;
+    font-size: 0.78rem;
+    line-height: 1.65;
+    max-width: 86ch;
   }
 
-  /* ── Capacidades ────────────────────────────────────────── */
-  .channels {
+  /* ── Módulos ───────────────────────────────────────────── */
+  .mods {
     display: grid;
-    gap: 1.75rem;
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    grid-template-columns: repeat(3, 1fr);
   }
 
-  .channel {
-    padding-top: 1.25rem;
-    border-top: 1px solid var(--line);
+  .mod {
+    padding: 16px 18px 20px;
+    border-left: 1px solid var(--line);
   }
 
-  .channel-tool {
-    color: var(--ink-faint);
-    font-size: 0.67rem;
+  .mod:first-child {
+    border-left: 0;
   }
 
-  .channel-title {
-    margin-top: 0.8rem;
-    font-size: clamp(1.35rem, 2.3vw, 1.75rem);
-    letter-spacing: -0.025em;
+  .mod-title {
+    margin-top: 10px;
+    font-size: 1.08rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
   }
 
-  .channel-detail {
-    margin-top: 0.7rem;
+  .mod-tool {
+    margin-top: 5px;
+    color: var(--signal);
+    font-size: 0.68rem;
+    letter-spacing: 0.04em;
+  }
+
+  .mod-text {
+    margin-top: 11px;
     color: var(--ink-muted);
-    font-size: 0.96rem;
-    line-height: 1.68;
-    max-width: 40ch;
+    font-size: 0.78rem;
+    line-height: 1.7;
   }
 
-  /* ── Menciones ──────────────────────────────────────────── */
-  .mentions-grid {
+  /* ── Menciones ─────────────────────────────────────────── */
+  .mentions {
     display: grid;
-    gap: 2rem clamp(2rem, 6vw, 4.5rem);
+    gap: 1.5rem clamp(2rem, 5vw, 4rem);
     align-items: center;
+    padding: clamp(1.25rem, 2.5vw, 2rem) 18px;
+  }
+
+  .mentions-title {
+    font-size: clamp(1.6rem, 3vw, 2.3rem);
   }
 
   .mentions-text {
-    max-width: 44ch;
-    margin: 1.15rem 0 1.5rem;
+    max-width: 48ch;
+    margin: 0.75rem 0 1.15rem;
     color: var(--ink-muted);
+    font-size: 0.86rem;
     line-height: 1.7;
   }
 
   .logos-panel {
-    padding: 1.25rem 1.35rem;
+    padding: 1rem 1.15rem;
     border: 1px solid var(--line);
-    border-radius: 0.4rem;
-    background: var(--bg-elev);
+    border-radius: 4px;
+    background: var(--panel-2);
   }
 
   .logos-label {
     color: var(--ink-faint);
-    margin-bottom: 1rem;
+    margin-bottom: 0.85rem;
   }
 
   .logos {
@@ -574,7 +649,7 @@ const tape = [
 
   .cobis-logo,
   .inter-logo {
-    width: min(180px, 55vw);
+    width: min(170px, 55vw);
     height: auto;
   }
 
@@ -582,42 +657,17 @@ const tape = [
     filter: invert(1);
   }
 
-  /* ── Currículum embebido ────────────────────────────────── */
-  .cv-frame {
-    border: 1px solid var(--line-strong);
-    border-radius: 0.45rem;
-    background: var(--bg-elev);
-    overflow: hidden;
-    box-shadow: var(--shadow-panel);
-  }
-
-  .cv-bar {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem 1.25rem;
-    padding: 0.75rem 1rem;
-    background: var(--bg-raise);
-    border-bottom: 1px solid var(--line);
-  }
-
-  .cv-file {
-    color: var(--ink-muted);
-    letter-spacing: 0.04em;
-    text-transform: none;
-  }
-
+  /* ── Currículum embebido ───────────────────────────────── */
   .cv-actions {
     display: inline-flex;
-    gap: 1.25rem;
+    gap: 1.1rem;
   }
 
   .cv-object {
     display: block;
     width: 100%;
     height: clamp(420px, 72vh, 760px);
-    background: var(--bg-raise);
+    background: var(--panel-2);
   }
 
   .cv-fallback {
@@ -626,80 +676,77 @@ const tape = [
     text-align: center;
   }
 
-  @media (min-width: 42em) {
-    .tape {
-      grid-template-columns: repeat(4, 1fr);
+  @media (max-width: 68em) {
+    .hero-shell {
+      grid-template-columns: 1fr;
     }
 
-    .tape-item {
-      padding: 1.2rem 1.25rem;
+    .operator {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .op-photo {
+      max-width: 420px;
+    }
+
+    .mods {
+      grid-template-columns: 1fr;
+    }
+
+    .mod {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .mod:first-child {
       border-top: 0;
     }
 
-    .tape-item:first-child {
-      padding-left: 0;
+    .mentions {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 48em) {
+    .term-body {
+      padding: 20px 16px 22px;
     }
 
-    .tape-item:nth-child(n) {
-      border-left: 1px solid var(--line);
+    .who span {
+      display: none;
     }
 
-    .tape-item:first-child {
-      border-left: 0;
+    .log-row {
+      grid-template-columns: 2.4rem minmax(0, 1fr);
+      padding: 13px 14px;
     }
 
-    .tape-item:nth-child(even) {
-      padding-left: 1.25rem;
+    .log-area {
+      grid-column: 2;
+      padding-top: 0;
+    }
+
+    .log-body {
+      grid-column: 2;
+    }
+
+    .block-head {
+      padding: 10px 14px;
+    }
+
+    .mentions {
+      padding-inline: 14px;
+    }
+
+    .mod {
+      padding: 14px;
     }
   }
 
   @media (min-width: 54em) {
-    .hero-grid {
-      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
-    }
-
-    .op-monitor {
-      max-width: 420px;
-      justify-self: end;
-      width: 100%;
-    }
-
-    .log-row {
-      gap: 0.5rem 2.5rem;
-    }
-
-    .channels {
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0;
-    }
-
-    .channel {
-      padding: 0 1.75rem;
-      border-top: 0;
-      border-left: 1px solid var(--line);
-    }
-
-    .channel:first-child {
-      padding-left: 0;
-      border-left: 0;
-    }
-
-    .channel:last-child {
-      padding-right: 0;
-    }
-
-    .mentions-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(300px, 0.85fr);
-    }
-  }
-
-  @media (max-width: 46em) {
-    .log-row {
-      grid-template-columns: 1fr;
-    }
-
-    .log-area {
-      padding-top: 0;
+    .mentions {
+      grid-template-columns: minmax(0, 1fr) minmax(300px, 0.8fr);
     }
   }
 </style>

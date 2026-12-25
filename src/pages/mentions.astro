@@ -16,42 +16,49 @@ const pad = (n: number) => String(n).padStart(2, "0");
 >
   <section class="mentions-hero">
     <div class="wrap">
+      <p class="cmd"><span class="p">➜</span> <span class="d">~</span> <b>ls ~/menciones/</b></p>
       <h1 class="mentions-title">Menciones</h1>
       <p class="mentions-lede">
         Reconocimientos y felicitaciones que ha recibido mi trabajo en prensa
         y publicaciones, con años de trayectoria en banca y logística.
       </p>
-      <p class="mentions-count mono">
+      <p class="mentions-count">
         <span class="led" aria-hidden="true"></span>
         {images.length} señales recibidas
       </p>
     </div>
   </section>
 
-  <section class="section">
+  <section class="mentions-list">
     <div class="wrap">
-      <ul class="signals">
-        {
-          images.map((src, i) => (
-            <li class="signal">
-              <div class="signal-bar mono">
-                <span>Señal {pad(i + 1)}</span>
-                <span class="signal-of">/ {pad(images.length)}</span>
-              </div>
-              <figure>
-                <img
-                  src={src}
-                  alt={`Mención ${i + 1} de ${images.length}`}
-                  width="610"
-                  height="360"
-                  loading="lazy"
-                  decoding="async"
-                />
-              </figure>
-            </li>
-          ))
-        }
-      </ul>
+      <div class="block">
+        <div class="block-head">
+          <span><span style="color: var(--ok)">➜</span> <span style="color: var(--signal)">~</span> <b style="color: var(--ink); font-weight: 500">find</b> ~/menciones -type f | sort</span>
+          <span class="r">{images.length} registros · prensa y publicaciones</span>
+        </div>
+        <ul class="signals">
+          {
+            images.map((src, i) => (
+              <li class="signal">
+                <div class="signal-bar">
+                  <span>[OK] señal {pad(i + 1)}</span>
+                  <span class="signal-of">/ {pad(images.length)}</span>
+                </div>
+                <figure>
+                  <img
+                    src={src}
+                    alt={`Mención ${i + 1} de ${images.length}`}
+                    width="610"
+                    height="360"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </figure>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -60,22 +67,23 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 <style>
   .mentions-hero {
-    padding-top: clamp(3rem, 7vw, 5.5rem);
-    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    padding-top: clamp(1.5rem, 3vw, 2.25rem);
+    padding-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
   }
 
   .mentions-title {
-    font-size: clamp(3rem, 7vw, 5rem);
-    letter-spacing: -0.04em;
-    line-height: 0.95;
+    margin-top: 0.5rem;
+    font-size: clamp(2.4rem, 5.6vw, 4.2rem);
+    letter-spacing: -0.05em;
+    line-height: 0.98;
   }
 
   .mentions-lede {
-    max-width: 50ch;
-    margin-top: 1.4rem;
+    max-width: 56ch;
+    margin-top: 1.1rem;
     color: var(--ink-muted);
-    font-size: clamp(1.04rem, 1.5vw, 1.16rem);
-    line-height: 1.7;
+    font-size: 0.9rem;
+    line-height: 1.75;
     text-wrap: pretty;
   }
 
@@ -83,40 +91,54 @@ const pad = (n: number) => String(n).padStart(2, "0");
     display: inline-flex;
     align-items: center;
     gap: 0.55rem;
-    margin-top: 1.5rem;
+    margin-top: 1.25rem;
     color: var(--ink-faint);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
   }
 
   .signals {
     display: grid;
-    gap: 1.75rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   .signal {
-    border: 1px solid var(--line);
-    border-radius: 0.4rem;
-    background: var(--bg-elev);
+    border-left: 1px solid var(--line);
+    border-top: 1px solid var(--line);
+    background: var(--panel);
     overflow: hidden;
-    transition: border-color 0.18s ease, transform 0.18s ease;
+    transition: background-color 0.16s ease;
+  }
+
+  .signal:nth-child(odd) {
+    border-left: 0;
+  }
+
+  .signal:nth-child(-n + 2) {
+    border-top: 0;
   }
 
   .signal:hover {
-    border-color: var(--line-strong);
-    transform: translateY(-2px);
+    background: var(--panel-2);
   }
 
   .signal-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 0.6rem 0.85rem;
-    background: var(--bg-raise);
+    padding: 8px 14px;
     border-bottom: 1px solid var(--line);
-    color: var(--ink-muted);
-    font-size: 0.66rem;
+    color: var(--ok);
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
   }
 
   .signal-of {
@@ -133,10 +155,18 @@ const pad = (n: number) => String(n).padStart(2, "0");
     height: auto;
   }
 
-  @media (min-width: 48em) {
+  @media (max-width: 46em) {
     .signals {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem;
+      grid-template-columns: 1fr;
+    }
+
+    .signal {
+      border-left: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .signal:first-child {
+      border-top: 0;
     }
   }
 </style>

@@ -8,22 +8,30 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   statusLabel="Error 404"
 >
   <section class="not-found">
-    <div class="wrap not-found-inner">
-      <p class="not-found-signal mono">
-        <span class="led" aria-hidden="true"></span>
-        sistema // nodo no encontrado
-      </p>
-      <h1 class="not-found-title">
-        <span class="not-found-code">404</span>
-        Esta página no existe
-      </h1>
-      <p class="not-found-text">
-        El enlace puede estar roto o la dirección haber cambiado. Te dejo el
-        camino de vuelta.
-      </p>
-      <div class="not-found-actions">
-        <a class="btn btn-primary" href="/">Volver al inicio</a>
-        <a class="btn btn-ghost" href="/about/">Ver trayectoria</a>
+    <div class="wrap">
+      <div class="block">
+        <div class="block-head">
+          <span><span style="color: var(--ok)">➜</span> <span style="color: var(--signal)">~</span> <b style="color: var(--ink); font-weight: 500">cd</b> /esta/ruta</span>
+          <span class="r" style="color: var(--critical)">exit 1</span>
+        </div>
+        <div class="not-found-inner">
+          <p class="not-found-signal">
+            <span class="led not-found-led" aria-hidden="true"></span>
+            error 404 // nodo no encontrado
+          </p>
+          <h1 class="not-found-title">
+            <span class="not-found-code">404</span>
+            Esta página no existe
+          </h1>
+          <p class="not-found-text">
+            El enlace puede estar roto o la dirección haber cambiado. Te dejo el
+            camino de vuelta.
+          </p>
+          <div class="not-found-actions">
+            <a class="btn btn-primary" href="/">Volver al inicio</a>
+            <a class="btn btn-ghost" href="/about/">Ver trayectoria</a>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -31,7 +39,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 
 <style>
   .not-found {
-    padding-block: clamp(4rem, 12vw, 8rem);
+    padding-block: clamp(1.5rem, 4vw, 3rem) clamp(3rem, 7vw, 5rem);
+  }
+
+  .not-found-inner {
+    padding: clamp(1.5rem, 4vw, 3rem) 18px;
   }
 
   .not-found-signal {
@@ -39,6 +51,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     align-items: center;
     gap: 0.5rem;
     color: var(--critical);
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .not-found-led {
+    background: var(--critical);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--critical) 20%, transparent);
   }
 
   .not-found-title {
@@ -46,24 +67,25 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     flex-direction: column;
     gap: 0.5rem;
     margin-top: 1.25rem;
-    font-size: clamp(2rem, 4.5vw, 3.2rem);
-    letter-spacing: -0.035em;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    letter-spacing: -0.04em;
   }
 
   .not-found-code {
     font-family: var(--font-mono);
     font-size: clamp(4rem, 12vw, 8rem);
-    font-weight: 600;
+    font-weight: 700;
     line-height: 0.9;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.06em;
     color: var(--accent);
   }
 
   .not-found-text {
-    max-width: 46ch;
+    max-width: 50ch;
     margin-top: 1.25rem;
     color: var(--ink-muted);
-    line-height: 1.7;
+    font-size: 0.88rem;
+    line-height: 1.75;
   }
 
   .not-found-actions {

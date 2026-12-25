@@ -11,9 +11,7 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.6.0",
-    "@fontsource-variable/inter": "^6.0.0",
     "@fontsource-variable/jetbrains-mono": "^6.0.0",
-    "@fontsource-variable/space-grotesk": "^6.0.0",
     "astro": "^5.15.9"
   }
 }

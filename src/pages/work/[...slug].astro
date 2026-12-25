@@ -20,6 +20,7 @@ export async function getStaticPaths() {
 const { entry } = Astro.props;
 const { Content } = await entry.render();
 const year = entry.data.publishDate.getFullYear();
+const slug = entry.id.replace(/\.md$/, "");
 ---
 
 <BaseLayout
@@ -28,55 +29,65 @@ const year = entry.data.publishDate.getFullYear();
   statusLabel="Anexo de trabajo"
 >
   <article class="work">
-    <header class="work-hero">
+    <section class="work-hero">
       <div class="wrap">
-        <a class="back-link" href="/">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M19 12H5M11 6l-6 6 6 6"></path>
-          </svg>
-          Volver al inicio
-        </a>
-        <h1 class="work-title">{entry.data.title}</h1>
-        <p class="work-lede">{entry.data.description}</p>
-        <dl class="work-meta">
-          <div>
-            <dt class="mono">Año</dt>
-            <dd>{year}</dd>
+        <div class="block">
+          <div class="block-head">
+            <span><span style="color: var(--ok)">➜</span> <span style="color: var(--signal)">~</span> <b style="color: var(--ink); font-weight: 500">cat</b> ~/anexos/{slug}.md</span>
+            <span class="r">{year} · anexo de trabajo</span>
           </div>
-          <div>
-            <dt class="mono">Tags</dt>
-            <dd>{entry.data.tags.join(" · ")}</dd>
-          </div>
-        </dl>
-      </div>
-    </header>
 
-    <div class="wrap work-layout">
-      {
-        entry.data.img && (
-          <Image
-            src={entry.data.img}
-            alt={entry.data.img_alt || ""}
-            loading="eager"
-            format="webp"
-            quality={85}
-            class="work-image"
-          />
-        )
-      }
-      <div class="prose work-body">
-        <Content />
+          <div class="work-inner">
+            <a class="back-link" href="/">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M19 12H5M11 6l-6 6 6 6"></path>
+              </svg>
+              Volver al inicio
+            </a>
+            <h1 class="work-title">{entry.data.title}</h1>
+            <p class="work-lede">{entry.data.description}</p>
+            <dl class="work-meta">
+              <div>
+                <dt>Año</dt>
+                <dd>{year}</dd>
+              </div>
+              <div>
+                <dt>Tags</dt>
+                <dd>{entry.data.tags.join(" · ")}</dd>
+              </div>
+            </dl>
+
+            {
+              entry.data.img && (
+                <Image
+                  src={entry.data.img}
+                  alt={entry.data.img_alt || ""}
+                  loading="eager"
+                  format="webp"
+                  quality={85}
+                  class="work-image"
+                />
+              )
+            }
+            <div class="prose work-body">
+              <Content />
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+    </section>
+
+    <ContactCTA />
   </article>
-
-  <ContactCTA />
 </BaseLayout>
 
 <style>
   .work-hero {
-    padding-top: clamp(2.5rem, 5vw, 4rem);
-    padding-bottom: clamp(2rem, 4vw, 3rem);
+    padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  .work-inner {
+    padding: clamp(1.25rem, 2.5vw, 2rem) 18px;
   }
 
   .back-link {
@@ -84,12 +95,12 @@ const year = entry.data.publishDate.getFullYear();
     align-items: center;
     gap: 0.45rem;
     font-family: var(--font-mono);
-    font-size: 0.7rem;
-    letter-spacing: 0.07em;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--ink-faint);
     text-decoration: none;
-    transition: color 0.18s ease;
+    transition: color 0.16s ease;
   }
 
   .back-link:hover {
@@ -97,19 +108,19 @@ const year = entry.data.publishDate.getFullYear();
   }
 
   .work-title {
-    max-width: 20ch;
-    margin-top: 1.25rem;
-    font-size: clamp(2.4rem, 5.5vw, 4rem);
-    letter-spacing: -0.04em;
-    line-height: 0.98;
+    max-width: 22ch;
+    margin-top: 1rem;
+    font-size: clamp(2rem, 4.8vw, 3.4rem);
+    letter-spacing: -0.05em;
+    line-height: 1;
   }
 
   .work-lede {
-    max-width: 62ch;
-    margin-top: 1.25rem;
+    max-width: 66ch;
+    margin-top: 1rem;
     color: var(--ink-muted);
-    font-size: 1.04rem;
-    line-height: 1.7;
+    font-size: 0.9rem;
+    line-height: 1.75;
     text-wrap: pretty;
   }
 
@@ -117,24 +128,23 @@ const year = entry.data.publishDate.getFullYear();
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem 2rem;
-    margin: 1.75rem 0 0;
-    padding-top: 1.1rem;
+    margin: 1.5rem 0 0;
+    padding-top: 1rem;
     border-top: 1px solid var(--line);
   }
 
   .work-meta dt {
     color: var(--ink-faint);
-    font-size: 0.64rem;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
   }
 
   .work-meta dd {
-    margin: 0.2rem 0 0;
+    margin: 0.25rem 0 0;
     color: var(--ink-muted);
-    font-size: 0.88rem;
-  }
-
-  .work-layout {
-    padding-bottom: clamp(2rem, 4vw, 3rem);
+    font-size: 0.78rem;
   }
 
   .work-image {
@@ -142,12 +152,19 @@ const year = entry.data.publishDate.getFullYear();
     width: 100%;
     height: auto;
     border: 1px solid var(--line);
-    border-radius: 0.4rem;
-    margin-bottom: clamp(2rem, 4vw, 3rem);
+    border-radius: 4px;
+    margin-top: clamp(1.5rem, 3vw, 2rem);
   }
 
   .work-body {
-    padding-top: clamp(1.5rem, 3vw, 2.25rem);
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+    padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
     border-top: 1px solid var(--line);
+  }
+
+  @media (max-width: 46em) {
+    .work-inner {
+      padding-inline: 14px;
+    }
   }
 </style>

@@ -1,4 +1,4 @@
-# MeruemArt v2 — Sala de control SRE
+# MeruemArt v2 — Terminal de operaciones
 
 Sitio personal de **Luis Arteaga, DevOps Engineer** ([meruemart.cloud](https://meruemart.cloud)).
 Portafolio estático en Astro 5, sin backend propio; el contacto va por WhatsApp y el formulario usa
@@ -18,11 +18,11 @@ npm run preview  # previsualizar el build
 ```
 src/
   pages/           index, about, mentions, work/[...slug], 404
-  layouts/         BaseLayout (head, nav, footer, status rail, WhatsApp)
-  components/      Nav, Footer, MainHead, ContactCTA, StatusRail, WhatsAppButton
+  layouts/         BaseLayout (head, nav, ticker, footer, status rail, WhatsApp)
+  components/      Nav, Ticker, Footer, MainHead, ContactCTA, StatusRail, WhatsAppButton
   content/work/    4 anexos de práctica (content collection)
   styles/global.css tokens, temas, prosa y utilidades
-  assets/          retrato, foto de trabajo, logos, capturas de menciones
+  assets/          retrato, foto personal, logos, capturas de menciones
 public/assets/     CV PDF, OG image, íconos, capturas de menciones
 DESIGN.md          paleta, tipografía y reglas del mundo visual
 PRODUCT.md         verdad del producto: audiencia, evidencia, decisiones
@@ -33,8 +33,10 @@ PRODUCT.md         verdad del producto: audiencia, evidencia, decisiones
 - Dominio canónico: `https://meruemart.cloud`.
 - Título: `DevOps Engineer`, consistente en copy y metadatos.
 - Español (Colombia), trato de `tú`; sin versión en inglés.
-- Tema oscuro por defecto; claro con el toggle (persistido en `localStorage`).
-- Fuentes self-hosted (`@fontsource-variable`), sin CDNs de terceros.
+- Dirección visual: **Terminal de operaciones** (ver `DESIGN.md`); conserva el `StatusRail` y el
+  `header-status` con toggle sol/luna de la versión anterior.
+- Tema oscuro por defecto; claro tipo papel con el toggle (persistido en `localStorage`).
+- Una sola fuente self-hosted (`@fontsource-variable/jetbrains-mono`), sin CDNs de terceros.
 - Cifras y trayectoria son contenido real de `PRODUCT.md`; no inflar ni inventar.
 
 ## Deploy

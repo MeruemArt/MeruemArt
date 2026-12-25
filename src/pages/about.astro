@@ -62,85 +62,84 @@ const educacion = [
   statusLabel="Trayectoria"
 >
   <section class="about-hero">
-    <div class="wrap about-grid">
-      <div>
-        <h1 class="about-title">Trayectoria</h1>
-        <p class="about-lede">
-          DevOps Engineer con más de cuatro años de experiencia en
-          infraestructura como código, CI/CD y seguridad cloud en AWS y Azure
-          DevOps. Mi trabajo es que el despliegue deje de ser un ritual
-          manual y pase a ser una propiedad del pipeline.
-        </p>
-        <div class="about-actions">
-          <a class="btn btn-ghost" href={CV} download>Descargar currículum</a>
-          <a class="text-link" href="/#telemetria">Ver resultados medidos</a>
+    <div class="wrap">
+      <div class="about-shell">
+        <div class="about-copy">
+          <p class="cmd"><span class="p">➜</span> <span class="d">~</span> <b>cat trayectoria.md</b></p>
+          <h1 class="about-title">Trayectoria</h1>
+          <p class="about-lede">
+            DevOps Engineer con más de cuatro años de experiencia en
+            infraestructura como código, CI/CD y seguridad cloud en AWS y Azure
+            DevOps. Mi trabajo es que el despliegue deje de ser un ritual
+            manual y pase a ser una propiedad del pipeline.
+          </p>
+          <div class="about-actions">
+            <a class="btn btn-ghost" href={CV} download>Descargar currículum</a>
+            <a class="text-link" href="/#resultados">Ver resultados medidos</a>
+          </div>
         </div>
-      </div>
 
-      <figure class="about-figure">
-        <div class="figure-head mono">
-          <span>Operador en campo</span>
-          <span class="figure-live"><span class="led" aria-hidden="true"></span>en línea</span>
-        </div>
-        <Image
-          src={atWork}
-          alt="Luis Arteaga trabajando con un colega"
-          width={1553}
-          height={873}
-          densities={[1, 2]}
-          loading="eager"
-          decoding="async"
-          class="about-photo"
-        />
-        <figcaption class="figure-caption mono">
-          Luis Arteaga · DevOps Engineer · Banca y logística
-        </figcaption>
-      </figure>
+        <figure class="about-figure">
+          <div class="figure-head">
+            <span><b>Fuera de turno</b> // AT-002</span>
+            <span class="figure-live"><span class="led" aria-hidden="true"></span>en línea</span>
+          </div>
+          <Image
+            src={atWork}
+            alt="Luis Arteaga junto a una persona en una foto personal"
+            width={1553}
+            height={873}
+            densities={[1, 2]}
+            loading="eager"
+            decoding="async"
+            class="about-photo"
+          />
+          <figcaption class="figure-caption">
+            luis arteaga · devops engineer · banca y logística
+          </figcaption>
+        </figure>
+      </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title">Experiencia</h2>
-        <p class="section-note">Logística y banca · 2022 — presente</p>
+  <div class="wrap stack">
+    <section class="block">
+      <div class="block-head">
+        <span><span style="color: var(--ok)">➜</span> <span style="color: var(--signal)">~</span> <b style="color: var(--ink); font-weight: 500">cat</b> ~/experiencia.log</span>
+        <span class="r">2 roles · 2022 — presente</span>
       </div>
-
       <ol class="turnos">
         {
           experiencia.map((e) => (
             <li class="turno">
               <div class="turno-head">
-                <p class="turno-period mono">{e.periodo}</p>
-                <h3 class="turno-title">{e.titulo}</h3>
+                <p class="turno-period">[{e.periodo}]</p>
+                <h2 class="turno-title">{e.titulo}</h2>
                 <p class="turno-company">{e.empresa}</p>
-                <p class="turno-date mono">{e.fecha}</p>
+                <p class="turno-date">{e.fecha}</p>
               </div>
               <ul class="turno-logros">
                 {e.logros.map((l) => (
-                  <li>{l}</li>
+                  <li><span class="tick-mark" aria-hidden="true">[OK]</span><span>{l}</span></li>
                 ))}
               </ul>
             </li>
           ))
         }
       </ol>
-    </div>
-  </section>
+    </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 class="section-title">Educación</h2>
-        <p class="section-note">Formación académica</p>
+    <section class="block">
+      <div class="block-head">
+        <span><span style="color: var(--ok)">➜</span> <span style="color: var(--signal)">~</span> <b style="color: var(--ink); font-weight: 500">cat</b> ~/educacion.md</span>
+        <span class="r">formación académica</span>
       </div>
-
       <ol class="edu">
         {
           educacion.map((e) => (
             <li class="edu-row">
               <div>
-                <h3 class="edu-title">{e.titulo}</h3>
+                <h2 class="edu-title">{e.titulo}</h2>
                 <p class="edu-inst">{e.institucion}</p>
               </div>
               <div>
@@ -151,36 +150,47 @@ const educacion = [
           ))
         }
       </ol>
-    </div>
-  </section>
+    </section>
+  </div>
 
   <ContactCTA />
 </BaseLayout>
 
 <style>
   .about-hero {
-    padding-top: clamp(3rem, 7vw, 5.5rem);
-    padding-bottom: clamp(3rem, 6vw, 5rem);
+    padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
   }
 
-  .about-grid {
+  .about-shell {
     display: grid;
-    gap: 2.5rem clamp(2rem, 6vw, 5rem);
+    grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+    gap: 1.75rem clamp(1.75rem, 4vw, 3rem);
     align-items: center;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--panel);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .about-copy {
+    padding: 0.35rem 0 0.35rem 0.35rem;
+    min-width: 0;
   }
 
   .about-title {
-    font-size: clamp(3rem, 7vw, 5rem);
-    letter-spacing: -0.04em;
-    line-height: 0.95;
+    margin-top: 0.6rem;
+    font-size: clamp(2.4rem, 5.6vw, 4.2rem);
+    letter-spacing: -0.05em;
+    line-height: 0.98;
   }
 
   .about-lede {
-    max-width: 49ch;
-    margin-top: 1.4rem;
+    max-width: 52ch;
+    margin-top: 1.1rem;
     color: var(--ink-muted);
-    font-size: clamp(1.04rem, 1.5vw, 1.16rem);
-    line-height: 1.7;
+    font-size: 0.9rem;
+    line-height: 1.75;
     text-wrap: pretty;
   }
 
@@ -188,32 +198,42 @@ const educacion = [
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.85rem 1.25rem;
-    margin-top: 2rem;
+    gap: 0.8rem 1.2rem;
+    margin-top: 1.6rem;
   }
 
   .about-figure {
     margin: 0;
-    padding: 0.8rem;
-    background: var(--bg-elev);
+    padding: 0.7rem;
+    background: linear-gradient(180deg, var(--panel-3), var(--panel-2));
     border: 1px solid var(--line-strong);
-    border-radius: 0.45rem;
-    box-shadow: var(--shadow-panel);
+    border-radius: 4px;
+    min-width: 0;
   }
 
   .figure-head {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 1rem;
-    padding: 0 0.15rem 0.65rem;
+    gap: 0.35rem 1rem;
+    padding: 0 0.15rem 0.6rem;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
     color: var(--ink-faint);
+  }
+
+  .figure-head b {
+    color: var(--ink);
+    font-weight: 600;
   }
 
   .figure-live {
     display: inline-flex;
     align-items: center;
-    gap: 0.35rem;
+    gap: 0.4rem;
     color: var(--ok);
   }
 
@@ -221,56 +241,69 @@ const educacion = [
     display: block;
     width: 100%;
     border: 1px solid var(--line);
-    border-radius: 0.25rem;
+    border-radius: 2px;
     object-fit: cover;
   }
 
   .figure-caption {
-    margin-top: 0.7rem;
+    margin-top: 0.6rem;
     padding: 0 0.15rem 0.1rem;
     color: var(--ink-faint);
-    font-size: 0.65rem;
-    letter-spacing: 0.05em;
-    text-transform: none;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
   }
 
-  .turnos {
+  .stack {
+    padding-top: clamp(1.25rem, 2.5vw, 1.75rem);
+  }
+
+  .turnos,
+  .edu {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-bottom: 1px solid var(--line);
   }
 
   .turno {
     display: grid;
-    grid-template-columns: minmax(11rem, 16rem) minmax(0, 1fr);
+    grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
     gap: 1rem 2.5rem;
-    padding-block: 2rem;
+    padding: 1.75rem 18px;
     border-top: 1px solid var(--line);
+  }
+
+  .turno:first-child {
+    border-top: 0;
   }
 
   .turno-period {
     color: var(--accent);
-    font-size: 0.78rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
   }
 
   .turno-title {
-    margin-top: 0.7rem;
-    font-size: clamp(1.4rem, 2.4vw, 1.8rem);
-    letter-spacing: -0.03em;
+    margin-top: 0.6rem;
+    font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+    letter-spacing: -0.04em;
   }
 
   .turno-company {
-    margin-top: 0.45rem;
+    margin-top: 0.4rem;
     color: var(--ink-muted);
-    font-size: 0.93rem;
+    font-size: 0.82rem;
     line-height: 1.5;
   }
 
   .turno-date {
     margin-top: 0.35rem;
     color: var(--ink-faint);
-    font-size: 0.67rem;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
   }
 
   .turno-logros {
@@ -279,69 +312,65 @@ const educacion = [
     list-style: none;
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
-    max-width: 68ch;
+    gap: 0.7rem;
+    max-width: 82ch;
   }
 
   .turno-logros li {
     display: flex;
-    gap: 0.8rem;
+    gap: 0.75rem;
     color: var(--ink-muted);
-    font-size: 0.95rem;
-    line-height: 1.68;
+    font-size: 0.82rem;
+    line-height: 1.7;
     text-wrap: pretty;
   }
 
-  .turno-logros li::before {
-    content: "";
+  .tick-mark {
     flex: none;
-    width: 5px;
-    height: 5px;
-    margin-top: 0.62em;
-    background: var(--signal);
-  }
-
-  .edu {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    border-bottom: 1px solid var(--line);
+    color: var(--ok);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    line-height: 1.9;
   }
 
   .edu-row {
     display: grid;
-    grid-template-columns: minmax(11rem, 16rem) minmax(0, 1fr);
+    grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
     gap: 0.75rem 2.5rem;
-    padding-block: 1.5rem;
+    padding: 1.4rem 18px;
     border-top: 1px solid var(--line);
   }
 
+  .edu-row:first-child {
+    border-top: 0;
+  }
+
   .edu-title {
-    font-size: 1.25rem;
-    letter-spacing: -0.02em;
+    font-size: 1.1rem;
+    letter-spacing: -0.03em;
   }
 
   .edu-inst {
     margin-top: 0.35rem;
     color: var(--ink-muted);
-    font-size: 0.92rem;
+    font-size: 0.8rem;
     line-height: 1.5;
   }
 
   .edu-detail {
     color: var(--ink-muted);
-    font-size: 0.95rem;
-    line-height: 1.65;
-    max-width: 62ch;
+    font-size: 0.82rem;
+    line-height: 1.7;
+    max-width: 70ch;
   }
 
   .edu-detail + .edu-detail {
     margin-top: 0.5rem;
   }
 
-  @media (min-width: 54em) {
-    .about-grid {
-      grid-template-columns: minmax(0, 1fr) minmax(320px, 0.9fr);
+  @media (max-width: 60em) {
+    .about-shell {
+      grid-template-columns: 1fr;
     }
   }
 
@@ -349,6 +378,11 @@ const educacion = [
     .turno,
     .edu-row {
       grid-template-columns: 1fr;
+    }
+
+    .turno,
+    .edu-row {
+      padding-inline: 14px;
     }
   }
 </style>
