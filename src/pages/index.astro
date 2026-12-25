@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ContactCTA from "../components/ContactCTA.astro";
 import { Image } from "astro:assets";
 import portraitImg from "../assets/portrait.webp";
+import portraitDarkImg from "../assets/portrait-dark.webp";
 import cobisLogo from "../assets/cobis.svg";
 import interrapidisimoLogo from "../assets/interrapidisimo.svg";
 
@@ -134,7 +135,7 @@ const modulos = [
           </div>
           <div class="op-photo">
             <Image
-              src={portraitImg}
+              src={portraitDarkImg}
               alt="Retrato de Luis Arteaga"
               width={640}
               height={640}
@@ -143,7 +144,18 @@ const modulos = [
               loading="eager"
               fetchpriority="high"
               decoding="async"
-              class="op-portrait"
+              class="op-portrait op-portrait-dark"
+            />
+            <Image
+              src={portraitImg}
+              alt="Retrato de Luis Arteaga"
+              width={640}
+              height={640}
+              widths={[280, 420, 640]}
+              sizes="(max-width: 66em) 80vw, 380px"
+              loading="eager"
+              decoding="async"
+              class="op-portrait op-portrait-light"
             />
             <span class="op-tag">id: luis-arteaga</span>
           </div>
@@ -442,6 +454,11 @@ const modulos = [
     object-fit: cover;
     object-position: top;
     filter: saturate(0.84) contrast(1.05);
+  }
+
+  html:not(.theme-light) .op-portrait-light,
+  html.theme-light .op-portrait-dark {
+    display: none;
   }
 
   .op-photo::after {
