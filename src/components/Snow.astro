@@ -1,0 +1,109 @@
+---
+// Nieve solo del 1 de diciembre al 6 de enero (hora de Colombia).
+---
+
+<div class="snowflakes" aria-hidden="true" data-snow hidden>
+  <div class="snowflake"><div class="inner">❅</div></div>
+  <div class="snowflake"><div class="inner">❅</div></div>
+  <div class="snowflake"><div class="inner">❅</div></div>
+  <div class="snowflake"><div class="inner">❅</div></div>
+  <div class="snowflake"><div class="inner">❅</div></div>
+  <div class="snowflake"><div class="inner">❅</div></div>
+  <div class="snowflake"><div class="inner">❅</div></div>
+  <div class="snowflake"><div class="inner">❅</div></div>
+  <div class="snowflake"><div class="inner">❅</div></div>
+  <div class="snowflake"><div class="inner">❅</div></div>
+  <div class="snowflake"><div class="inner">❅</div></div>
+  <div class="snowflake"><div class="inner">❅</div></div>
+</div>
+
+<style>
+  .snowflakes {
+    --snow-color: #fff;
+    --snow-size: 1em;
+
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    z-index: 9999;
+  }
+
+  .snowflakes[hidden] {
+    display: none;
+  }
+
+  .snowflake {
+    position: absolute;
+    top: -10%;
+    left: var(--left);
+    color: var(--snow-color);
+    font-family: Arial, sans-serif;
+    font-size: var(--snow-size);
+    text-shadow: 0 0 5px #000;
+    animation: snow-shake 3s ease-in-out infinite;
+    animation-delay: var(--delay);
+    will-change: transform;
+  }
+
+  .snowflake .inner {
+    display: block;
+    animation: snow-fall 10s linear infinite;
+    animation-delay: var(--fall-delay);
+    will-change: transform;
+  }
+
+  @keyframes snow-fall {
+    from {
+      transform: translateY(0);
+    }
+    to {
+      transform: translateY(110vh);
+    }
+  }
+
+  @keyframes snow-shake {
+    0%,
+    100% {
+      transform: translateX(0);
+    }
+    50% {
+      transform: translateX(80px);
+    }
+  }
+
+  .snowflake:nth-child(1)  { --left: 10%; --delay: 1s;   --fall-delay: 1s; }
+  .snowflake:nth-child(2)  { --left: 20%; --delay: .5s;  --fall-delay: 6s; }
+  .snowflake:nth-child(3)  { --left: 30%; --delay: 2s;   --fall-delay: 4s; }
+  .snowflake:nth-child(4)  { --left: 40%; --delay: 2s;   --fall-delay: 2s; }
+  .snowflake:nth-child(5)  { --left: 50%; --delay: 3s;   --fall-delay: 8s; }
+  .snowflake:nth-child(6)  { --left: 60%; --delay: 2s;   --fall-delay: 6s; }
+  .snowflake:nth-child(7)  { --left: 70%; --delay: 1s;   --fall-delay: 2.5s; }
+  .snowflake:nth-child(8)  { --left: 80%; --delay: 0s;   --fall-delay: 1s; }
+  .snowflake:nth-child(9)  { --left: 90%; --delay: 1.5s; --fall-delay: 3s; }
+  .snowflake:nth-child(10) { --left: 25%; --delay: 0s;   --fall-delay: 2s; }
+  .snowflake:nth-child(11) { --left: 65%; --delay: 2.5s; --fall-delay: 4s; }
+  .snowflake:nth-child(12) { --left: 5%;  --delay: 1s;   --fall-delay: 5s; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snowflake,
+    .snowflake .inner {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  const snow = document.querySelector<HTMLElement>("[data-snow]");
+  if (snow) {
+    const parts = new Intl.DateTimeFormat("en-US", {
+      timeZone: "America/Bogota",
+      month: "numeric",
+      day: "numeric",
+    }).formatToParts(new Date());
+    const month = Number(parts.find((p) => p.type === "month")?.value);
+    const day = Number(parts.find((p) => p.type === "day")?.value);
+    if (month === 12 || (month === 1 && day <= 6)) snow.hidden = false;
+  }
+</script>

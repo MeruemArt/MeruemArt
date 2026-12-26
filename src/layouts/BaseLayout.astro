@@ -5,6 +5,7 @@ import Ticker from "../components/Ticker.astro";
 import Footer from "../components/Footer.astro";
 import StatusRail from "../components/StatusRail.astro";
 import WhatsAppButton from "../components/WhatsAppButton.astro";
+import Snow from "../components/Snow.astro";
 
 interface Props {
   title?: string;
@@ -30,5 +31,6 @@ const { title, description, statusLabel = "Inicio" } = Astro.props;
     <Footer />
     <StatusRail label={statusLabel} />
     <WhatsAppButton />
+    <Snow />
   </body>
 </html>
