@@ -4,7 +4,8 @@
 
 <div id="christmas-decor" aria-hidden="true">
   <div class="santa-flight">
-    <img class="santa-silhouette" src="/assets/trineo.svg" alt="" />
+    <img class="santa-silhouette santa-day" src="/assets/trineo.svg" alt="" />
+    <img class="santa-silhouette santa-night" src="/assets/trineo-noche.svg" alt="" />
     <svg class="twinkle-stars" viewBox="0 0 800 512" aria-hidden="true" focusable="false">
       <defs><path id="trail-star" d="M5 0L6.2 3.8 10 5 6.2 6.2 5 10 3.8 6.2 0 5 3.8 3.8Z" /><path id="trail-star-big" d="M7.5 0L9.3 5.7 15 7.5 9.3 9.3 7.5 15 5.7 9.3 0 7.5 5.7 5.7Z" /></defs>
       <use href="#trail-star-big" x="30" y="297" class="twinkle-star star-gold" />
@@ -108,9 +109,9 @@
     height: auto;
   }
 
-  html.theme-dark .santa-silhouette {
-    filter: brightness(0) invert(1);
-    opacity: 0.88;
+  html.theme-light .santa-night,
+  html.theme-dark .santa-day {
+    display: none;
   }
 
   .twinkle-stars {

@@ -1,8 +1,37 @@
 ---
 // Nieve de tamaño variable y decoración navideña solo del 1 de diciembre al 6 de enero (hora de Colombia).
+const flakes = [
+  { left: "5%",  delay: "1s",   fall: "1s",   size: "1.1em", duration: "11s" },
+  { left: "12%", delay: "0.5s", fall: "6s",   size: "1.7em", duration: "12s" },
+  { left: "20%", delay: "2s",   fall: "3s",   size: "0.9em", duration: "9s"  },
+  { left: "27%", delay: "0s",   fall: "7s",   size: "1.4em", duration: "10s" },
+  { left: "35%", delay: "2.5s", fall: "4s",   size: "1.9em", duration: "13s" },
+  { left: "42%", delay: "1.5s", fall: "2s",   size: "1em",   duration: "9s"  },
+  { left: "50%", delay: "3s",   fall: "8s",   size: "1.5em", duration: "12s" },
+  { left: "57%", delay: "1s",   fall: "5s",   size: "0.85em", duration: "8s" },
+  { left: "64%", delay: "2s",   fall: "6s",   size: "1.8em", duration: "11s" },
+  { left: "71%", delay: "0s",   fall: "3s",   size: "1.2em", duration: "10s" },
+  { left: "78%", delay: "2.5s", fall: "9s",   size: "1.6em", duration: "12s" },
+  { left: "85%", delay: "1.5s", fall: "1s",   size: "0.95em", duration: "9s"  },
+  { left: "92%", delay: "3s",   fall: "4s",   size: "1.5em", duration: "11s" },
+  { left: "16%", delay: "2s",   fall: "8s",   size: "1.3em", duration: "13s" },
+  { left: "47%", delay: "0.5s", fall: "2s",   size: "2em",   duration: "10s" },
+  { left: "74%", delay: "1s",   fall: "7s",   size: "1em",   duration: "9s"  },
+];
 ---
 
-<div id="snow-container" aria-hidden="true"></div>
+<div id="snow-container" aria-hidden="true" hidden>
+  {
+    flakes.map((f) => (
+      <div
+        class="snowflake"
+        style={`--left:${f.left}; --delay:${f.delay}; --fall-delay:${f.fall}; --snow-size:${f.size}; --fall-duration:${f.duration}`}
+      >
+        <span class="inner">❅</span>
+      </div>
+    ))
+  }
+</div>
 
 <script>
   const container = document.getElementById("snow-container");
@@ -20,34 +49,8 @@
     const motionOk = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     if (inSeason && motionOk) {
+      container.hidden = false;
       decor.classList.add("is-active");
-
-      const flakes = ["❅", "❄"];
-      const mobile =
-        /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) ||
-        window.innerWidth < 768;
-
-      const spawn = () => {
-        const flake = document.createElement("div");
-        flake.className = "snowflake";
-        const glyph = document.createElement("span");
-        glyph.textContent = flakes[Math.floor(Math.random() * flakes.length)];
-        flake.appendChild(glyph);
-
-        const duration = Math.random() * 3 + 5;
-        flake.style.left = Math.random() * 100 + "vw";
-        flake.style.fontSize = (mobile ? Math.random() * 14 + 14 : Math.random() * 18 + 18) + "px";
-        flake.style.opacity = (Math.random() * 0.45 + 0.35).toFixed(2);
-        flake.style.setProperty("--fall-duration", duration + "s");
-        flake.style.setProperty("--sway-distance", Math.random() * 90 + 40 + "px");
-        flake.style.setProperty("--sway-duration", (duration * 0.6).toFixed(2) + "s");
-
-        container.appendChild(flake);
-        setTimeout(() => flake.remove(), duration * 1000);
-      };
-
-      setInterval(spawn, mobile ? 600 : 220);
-      spawn();
     }
   }
 </script>
@@ -58,37 +61,55 @@
     inset: 0;
     overflow: hidden;
     pointer-events: none;
+    user-select: none;
     z-index: 9999;
+  }
+
+  #snow-container[hidden] {
+    display: none;
   }
 
   .snowflake {
     position: absolute;
     top: -3rem;
+    left: var(--left);
     color: var(--ink);
-    user-select: none;
-    animation: snow-fall var(--fall-duration, 6s) linear forwards;
+    font-size: var(--snow-size, 1em);
+    animation: snow-sway var(--fall-duration, 10s) ease-in-out infinite;
+    animation-delay: var(--delay);
+    will-change: transform;
   }
 
-  .snowflake > span {
+  .snowflake .inner {
     display: block;
-    animation: snow-sway var(--sway-duration, 3s) ease-in-out infinite;
+    animation: snow-fall var(--fall-duration, 10s) linear infinite;
+    animation-delay: var(--fall-delay);
+    will-change: transform;
   }
 
   @keyframes snow-fall {
     from {
-      transform: translateY(-10vh);
+      transform: translateY(0);
     }
     to {
-      transform: translateY(110vh);
+      transform: translateY(calc(110vh + 4rem));
     }
   }
 
   @keyframes snow-sway {
-    from {
-      transform: translateX(calc(var(--sway-distance, 40px) * -1));
+    0%,
+    100% {
+      transform: translateX(0);
     }
-    to {
-      transform: translateX(var(--sway-distance, 40px));
+    50% {
+      transform: translateX(60px);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .snowflake,
+    .snowflake .inner {
+      animation: none;
     }
   }
 </style>
