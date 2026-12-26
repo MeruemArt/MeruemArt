@@ -43,30 +43,31 @@
     </svg>
   </div>
 
-  <div class="gift-group gifts-three">
-    <svg class="gift gift-back gift-back-left gift-small gift-green" viewBox="0 0 60 78" focusable="false">
-      <path class="gift-box" d="M9 29h42v39H9z" /><path class="gift-lid" d="M5 21h50v11H5z" />
-      <path class="gift-ribbon" d="M26 21h8v47h-8z" /><path class="gift-bow" d="M30 22c-15-2-17-12-10-13 5-1 9 5 10 13Zm0 0c15-2 17-12 10-13-5-1-9 5-10 13Z" />
-    </svg>
-    <svg class="gift gift-back gift-back-right gift-small gift-red" viewBox="0 0 60 78" focusable="false">
-      <path class="gift-box" d="M9 29h42v39H9z" /><path class="gift-lid" d="M5 21h50v11H5z" />
-      <path class="gift-ribbon" d="M26 21h8v47h-8z" /><path class="gift-bow" d="M30 22c-15-2-17-12-10-13 5-1 9 5 10 13Zm0 0c15-2 17-12 10-13-5-1-9 5-10 13Z" />
-    </svg>
-    <svg class="gift gift-front gift-large gift-gold" viewBox="0 0 60 78" focusable="false">
-      <path class="gift-box" d="M9 29h42v39H9z" /><path class="gift-lid" d="M5 21h50v11H5z" />
-      <path class="gift-ribbon" d="M26 21h8v47h-8z" /><path class="gift-bow" d="M30 22c-15-2-17-12-10-13 5-1 9 5 10 13Zm0 0c15-2 17-12 10-13-5-1-9 5-10 13Z" />
-    </svg>
+  <div class="gift-group gifts-left">
+    <div class="gift gift-left">
+      <div class="box">
+        <div class="lid"></div>
+        <div class="ribbon"></div>
+        <div class="bow"></div>
+      </div>
+    </div>
+    <div class="gift gift-main">
+      <div class="box">
+        <div class="lid"></div>
+        <div class="ribbon"></div>
+        <div class="bow"></div>
+      </div>
+    </div>
   </div>
 
-  <div class="gift-group gifts-two">
-    <svg class="gift gift-back gift-small gift-green" viewBox="0 0 60 78" focusable="false">
-      <path class="gift-box" d="M9 29h42v39H9z" /><path class="gift-lid" d="M5 21h50v11H5z" />
-      <path class="gift-ribbon" d="M26 21h8v47h-8z" /><path class="gift-bow" d="M30 22c-15-2-17-12-10-13 5-1 9 5 10 13Zm0 0c15-2 17-12 10-13-5-1-9 5-10 13Z" />
-    </svg>
-    <svg class="gift gift-front gift-large gift-red" viewBox="0 0 60 78" focusable="false">
-      <path class="gift-box" d="M9 29h42v39H9z" /><path class="gift-lid" d="M5 21h50v11H5z" />
-      <path class="gift-ribbon" d="M26 21h8v47h-8z" /><path class="gift-bow" d="M30 22c-15-2-17-12-10-13 5-1 9 5 10 13Zm0 0c15-2 17-12 10-13-5-1-9 5-10 13Z" />
-    </svg>
+  <div class="gift-group gifts-right">
+    <div class="gift gift-right">
+      <div class="box">
+        <div class="lid"></div>
+        <div class="ribbon"></div>
+        <div class="bow"></div>
+      </div>
+    </div>
   </div>
 </div>
 
@@ -162,94 +163,119 @@
 
   .gift-group {
     position: absolute;
-    bottom: 2.75rem;
+    bottom: 2.6rem;
     height: 5.5rem;
-    opacity: 0.78;
+    opacity: 0.9;
     animation: gifts-bob 3.2s ease-in-out infinite alternate;
   }
 
-  .gifts-three {
-    left: clamp(1rem, 3vw, 4rem);
+  .gifts-left {
+    left: clamp(0.75rem, 2.5vw, 3rem);
     width: 9rem;
   }
 
-  .gifts-two {
+  .gifts-right {
     right: clamp(4.5rem, 8vw, 7rem);
     width: 6rem;
     animation-delay: -1.6s;
   }
 
-  .gift {
+  #christmas-decor .gift {
+    --s: 0.44;
     position: absolute;
-    bottom: 0;
-    width: clamp(2.2rem, 4vw, 3.6rem);
-    height: auto;
-    filter: drop-shadow(0 0 0.55rem rgba(255, 213, 79, 0.25));
+    width: 190px;
+    height: 190px;
+    transform-origin: 50% 100%;
+    scale: var(--s);
+    animation: gift-float 4.5s ease-in-out infinite;
   }
 
-  .gift-back {
-    bottom: 0.75rem;
-    z-index: 0;
-  }
-
-  .gift-back-left {
+  #christmas-decor .gift-left {
+    --s: 0.34;
     left: 0;
-    transform: rotate(-8deg);
+    bottom: 1rem;
+    z-index: 0;
+    animation-delay: -1.2s;
   }
 
-  .gift-back-right {
-    right: 0;
-    transform: rotate(8deg);
-  }
-
-  .gift-front {
-    left: 50%;
+  #christmas-decor .gift-main {
+    --s: 0.5;
+    left: 2.4rem;
+    bottom: -0.4rem;
     z-index: 1;
-    transform: translateX(-50%);
+    animation-delay: -2.4s;
   }
 
-  .gifts-two .gift-front {
+  #christmas-decor .gift-right {
+    --s: 0.42;
     right: 0;
-    left: auto;
-    transform: rotate(4deg);
+    bottom: -0.2rem;
+    animation-delay: -3.3s;
   }
 
-  .gift-small {
-    width: clamp(1.8rem, 3vw, 2.7rem);
+  #christmas-decor .gift .box {
+    position: absolute;
+    inset: 25px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, #17c7d5, #389fc9 45%, #b64cbb 100%);
+    transform: rotate(-12deg) rotateY(-15deg);
+    box-shadow:
+      inset -15px -15px 30px #762f9c55,
+      inset 12px 12px 25px #ffffff44,
+      15px 25px 35px #00000018;
   }
 
-  .gift-large {
-    width: clamp(2.6rem, 4.5vw, 4rem);
+  #christmas-decor .gift .lid {
+    position: absolute;
+    width: 110%;
+    height: 35px;
+    left: -5%;
+    top: -12px;
+    border-radius: 12px;
+    background: linear-gradient(100deg, #21d1db, #7b72d7, #d45ac5);
+    box-shadow: 0 8px 12px #00000020;
   }
 
-  .gift-red .gift-box {
-    fill: #a83d3d;
+  #christmas-decor .gift .ribbon {
+    position: absolute;
+    width: 27px;
+    height: 100%;
+    left: 42%;
+    background: linear-gradient(90deg, #25d1d9, #bd65ce);
+    box-shadow:
+      inset 5px 0 8px #ffffff44,
+      inset -5px 0 8px #612b9c33;
   }
 
-  .gift-red .gift-lid {
-    fill: #c55248;
+  #christmas-decor .gift .bow {
+    position: absolute;
+    width: 90px;
+    height: 55px;
+    top: -43px;
+    left: 25%;
+    transform: rotate(-10deg);
   }
 
-  .gift-green .gift-box {
-    fill: #3c7655;
+  #christmas-decor .gift .bow::before,
+  #christmas-decor .gift .bow::after {
+    content: "";
+    position: absolute;
+    width: 43px;
+    height: 30px;
+    background: linear-gradient(135deg, #19c9d5, #c64bc3);
+    border: 5px solid #ffffff20;
+    border-radius: 50% 50% 10% 50%;
+    box-shadow: inset 0 0 10px #ffffff55;
   }
 
-  .gift-green .gift-lid {
-    fill: #57966a;
+  #christmas-decor .gift .bow::before {
+    left: 0;
+    transform: rotate(25deg);
   }
 
-  .gift-gold .gift-box {
-    fill: #ba8137;
-  }
-
-  .gift-gold .gift-lid {
-    fill: #d2a24d;
-  }
-
-  .gift-ribbon,
-  .gift-bow {
-    fill: #f4d17a;
-    filter: drop-shadow(0 0 0.2rem rgba(255, 213, 79, 0.5));
+  #christmas-decor .gift .bow::after {
+    right: 0;
+    transform: rotate(65deg) scaleX(-1);
   }
 
   @media (max-width: 40rem) {
@@ -261,23 +287,31 @@
 
     .gift-group {
       bottom: 2.25rem;
-      opacity: 0.35;
+      opacity: 0.6;
     }
 
-    .gifts-three {
-      width: 7rem;
+    .gifts-left {
+      left: 0.25rem;
+      width: 6rem;
     }
 
-    .gifts-two {
-      width: 5rem;
+    .gifts-right {
+      right: 4.25rem;
+      width: 4.5rem;
     }
 
-    .gift-large {
-      width: 2.8rem;
+    #christmas-decor .gift-left {
+      --s: 0.24;
+      bottom: 0.9rem;
     }
 
-    .gift-small {
-      width: 2rem;
+    #christmas-decor .gift-main {
+      --s: 0.36;
+      left: 1.5rem;
+    }
+
+    #christmas-decor .gift-right {
+      --s: 0.3;
     }
   }
 
@@ -311,6 +345,16 @@
     }
     to {
       transform: translateY(-0.3rem);
+    }
+  }
+
+  @keyframes gift-float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -0.55rem;
     }
   }
 
