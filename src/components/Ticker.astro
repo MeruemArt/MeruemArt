@@ -91,12 +91,18 @@ const metrics = [
   }
 
   @media (max-width: 34rem) {
-    .tick span {
-      display: none;
+    .tick {
+      flex-wrap: wrap;
+      gap: 0.15rem 0.45rem;
+      padding: 0.55rem 0.75rem;
+      white-space: normal;
     }
 
-    .tick {
-      padding: 0.55rem 0.75rem;
+    .tick span {
+      flex-basis: 100%;
+      padding-left: 1.05rem;
+      overflow: visible;
+      line-height: 1.25;
     }
   }
 </style>
