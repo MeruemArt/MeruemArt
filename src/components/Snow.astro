@@ -51,6 +51,7 @@ const flakes = [
     if (inSeason && motionOk) {
       container.hidden = false;
       decor.classList.add("is-active");
+      window.dispatchEvent(new Event("christmas:active"));
     }
   }
 </script>
