@@ -1,5 +1,22 @@
 ---
-
+const gifts = ["red box-lg", "green box-sm", "gold box-md"];
+const pearls = [
+  { left: 16, bottom: 52, size: 12 },
+  { left: 26, bottom: 96, size: 7 },
+  { left: 72, bottom: 126, size: 9 },
+  { left: 126, bottom: 88, size: 9 },
+  { left: 158, bottom: 176, size: 14 },
+  { left: 184, bottom: 36, size: 10 },
+  { left: 222, bottom: 120, size: 12 },
+  { left: 238, bottom: 154, size: 6 },
+  { left: 132, bottom: 48, size: 6 },
+];
+const flakes = [
+  { left: 34, bottom: 122, scale: 1 },
+  { left: 202, bottom: 156, scale: 1.05 },
+  { left: 144, bottom: 20, scale: 0.9 },
+  { left: 214, bottom: 46, scale: 1.15 },
+];
 ---
 
 <div id="christmas-decor" aria-hidden="true">
@@ -43,239 +60,46 @@
     </svg>
   </div>
 
-  <canvas id="gift-canvas" aria-hidden="true"></canvas>
-</div>
-
-<script>
-  const decor = document.getElementById("christmas-decor");
-
-  const startGifts = async () => {
-    const canvas = document.getElementById("gift-canvas") as HTMLCanvasElement | null;
-    if (!canvas) return;
-
-    try {
-      const THREE = await import("three");
-      const { RoundedBoxGeometry } = await import(
-        "three/examples/jsm/geometries/RoundedBoxGeometry.js"
-      );
-
-      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
-      renderer.setClearColor(0x000000, 0);
-      renderer.shadowMap.enabled = true;
-      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-      renderer.outputColorSpace = THREE.SRGBColorSpace;
-      renderer.toneMapping = THREE.ACESFilmicToneMapping;
-      renderer.toneMappingExposure = 1.15;
-
-      const scene = new THREE.Scene();
-      const camera = new THREE.PerspectiveCamera(35, 1, 0.1, 100);
-      camera.position.set(0, 1.5, 11);
-      camera.lookAt(0, 0, 0);
-
-      scene.add(new THREE.AmbientLight(0xffffff, 1.5));
-
-      const keyLight = new THREE.DirectionalLight(0xffffff, 3.5);
-      keyLight.position.set(-4, 7, 8);
-      keyLight.castShadow = true;
-      keyLight.shadow.mapSize.set(1024, 1024);
-      keyLight.shadow.camera.left = -8;
-      keyLight.shadow.camera.right = 8;
-      keyLight.shadow.camera.top = 8;
-      keyLight.shadow.camera.bottom = -8;
-      scene.add(keyLight);
-
-      const fillLight = new THREE.PointLight(0x65dfff, 100);
-      fillLight.position.set(5, 3, 5);
-      scene.add(fillLight);
-
-      const pinkLight = new THREE.PointLight(0xf36bd8, 80);
-      pinkLight.position.set(-5, -2, 3);
-      scene.add(pinkLight);
-
-      const material = (color: number) =>
-        new THREE.MeshPhysicalMaterial({
-          color,
-          metalness: 0.12,
-          roughness: 0.24,
-          clearcoat: 1,
-          clearcoatRoughness: 0.15,
-        });
-
-      const colors = [
-        material(0x16cbdc),
-        material(0x158ee7),
-        material(0x6655d8),
-        material(0xd747c5),
-        material(0xf276d8),
-      ];
-
-      const roundedBox = (
-        w: number,
-        h: number,
-        d: number,
-        radius: number,
-        mat: THREE.Material,
-      ) => {
-        const mesh = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 5, radius), mat);
-        mesh.castShadow = true;
-        mesh.receiveShadow = true;
-        return mesh;
-      };
-
-      const makeRibbon = (
-        points: number[][],
-        width: number,
-        mat: THREE.Material,
-      ) => {
-        const curve = new THREE.CatmullRomCurve3(
-          points.map((p) => new THREE.Vector3(p[0], p[1], p[2])),
-        );
-        const mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 70, width / 2, 12, false), mat);
-        mesh.castShadow = true;
-        return mesh;
-      };
-
-      const makeBowLoop = (group: THREE.Group, side: number, scale: number) => {
-        const points: number[][] = [];
-        const centerX = side * 0.25;
-        const centerY = 0.88;
-        for (let i = 0; i <= 100; i++) {
-          const t = (i / 100) * Math.PI * 2;
-          points.push([
-            centerX + side * 0.37 * Math.cos(t) * scale,
-            centerY + 0.23 * Math.sin(t) * scale,
-            0.12 + 0.1 * Math.sin(t),
-          ]);
-        }
-        group.add(makeRibbon(points, 0.19 * scale, side < 0 ? colors[1] : colors[3]));
-      };
-
-      const createGift = () => {
-        const group = new THREE.Group();
-        const w = 1.7, h = 1.25, d = 1.45;
-
-        const body = roundedBox(w, h, d, 0.1, colors[1]);
-        body.position.y = h / 2;
-        group.add(body);
-
-        const front = roundedBox(w * 0.98, h * 0.98, 0.025, 0.08, colors[0]);
-        front.position.set(0, h / 2, d / 2 + 0.012);
-        group.add(front);
-
-        const verticalRibbon = roundedBox(0.22, h * 1.01, 0.04, 0.025, colors[3]);
-        verticalRibbon.position.set(0, h / 2, d / 2 + 0.04);
-        group.add(verticalRibbon);
-
-        const sideRibbon = roundedBox(0.22, h * 1.01, 0.04, 0.025, colors[2]);
-        sideRibbon.rotation.y = Math.PI / 2;
-        sideRibbon.position.set(w / 2 + 0.04, h / 2, 0);
-        group.add(sideRibbon);
-
-        const lid = roundedBox(w * 1.13, 0.28, d * 1.13, 0.1, colors[3]);
-        lid.position.y = h + 0.1;
-        group.add(lid);
-
-        const lidTop = roundedBox(w * 1.1, 0.035, d * 1.1, 0.05, colors[0]);
-        lidTop.position.y = h + 0.25;
-        group.add(lidTop);
-
-        const topRibbon = roundedBox(0.22, 0.04, d * 1.13, 0.02, colors[4]);
-        topRibbon.position.y = h + 0.27;
-        group.add(topRibbon);
-
-        const bow = new THREE.Group();
-        bow.position.set(0, h + 0.3, 0);
-        makeBowLoop(bow, -1, 1);
-        makeBowLoop(bow, 1, 1);
-
-        const knot = new THREE.Mesh(new THREE.SphereGeometry(0.16, 32, 24), colors[4]);
-        knot.scale.set(1.2, 0.8, 1);
-        knot.position.y = 0.88;
-        knot.castShadow = true;
-        bow.add(knot);
-
-        bow.add(makeRibbon([[-0.1, 0.85, 0], [-0.35, 0.55, 0.15], [-0.5, 0.35, 0.12]], 0.17, colors[1]));
-        bow.add(makeRibbon([[0.1, 0.85, 0], [0.35, 0.55, 0.15], [0.5, 0.35, 0.12]], 0.17, colors[4]));
-        group.add(bow);
-
-        return { group, bow };
-      };
-
-      const specs = [
-        { size: 0.38, rotation: [-0.15, -0.3, -0.18] },
-        { size: 0.62, rotation: [0.2, -0.4, 0.15] },
-        { size: 0.5, rotation: [-0.2, 0.35, -0.12] },
-      ];
-
-      const gifts = specs.map((spec, i) => {
-        const gift = createGift();
-        gift.group.rotation.set(spec.rotation[0], spec.rotation[1], spec.rotation[2]);
-        scene.add(gift.group);
-        return {
-          object: gift.group,
-          bow: gift.bow,
-          size: spec.size,
-          initialY: 0,
-          speed: 0.8 + i * 0.08,
-          phase: i * 2.1,
-          rotation: spec.rotation,
-        };
-      });
-
-      const HALF_FOV = Math.tan((35 * Math.PI) / 360);
-      const layout = () => {
-        const w = window.innerWidth;
-        const h = window.innerHeight;
-        const aspect = w / h;
-        camera.aspect = aspect;
-        camera.updateProjectionMatrix();
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-        renderer.setSize(w, h, false);
-
-        const halfH = HALF_FOV * 11;
-        const halfW = halfH * aspect;
-        const mobile = aspect < 0.8;
-        const s = mobile ? 0.62 : 1;
-
-        const placements = [
-          { x: -halfW + (mobile ? 0.45 : 0.8), y: -halfH + (mobile ? 0.4 : 0.3) },
-          { x: -halfW + (mobile ? 1.0 : 1.9), y: -halfH + (mobile ? 0.1 : 0.1) },
-          { x: halfW - (mobile ? 0.95 : 1.5), y: -halfH + (mobile ? 0.12 : 0.14) },
-        ];
-
-        gifts.forEach((gift, i) => {
-          gift.object.scale.setScalar(gift.size * s);
-          gift.object.position.x = placements[i].x;
-          gift.initialY = placements[i].y;
-          gift.object.position.z = 0;
-        });
-      };
-
-      layout();
-      window.addEventListener("resize", layout);
-
-      const clock = new THREE.Clock();
-      const animate = () => {
-        requestAnimationFrame(animate);
-        const t = clock.getElapsedTime();
-        gifts.forEach((gift) => {
-          gift.object.position.y = gift.initialY + Math.sin(t * gift.speed + gift.phase) * 0.15;
-          gift.object.rotation.z = gift.rotation[2] + Math.sin(t * 0.55 + gift.phase) * 0.035;
-          gift.bow.rotation.y = Math.sin(t * 0.8 + gift.phase) * 0.07;
-        });
-        renderer.render(scene, camera);
-      };
-      animate();
-    } catch {
-      /* Sin WebGL o sin red: la decoración restante sigue funcionando. */
-    }
-  };
-
-  if (decor) {
-    if (decor.classList.contains("is-active")) startGifts();
-    else window.addEventListener("christmas:active", startGifts, { once: true });
+  {
+    ["left", "right"].map((side) => (
+      <div class={`corner-gifts ${side}`} aria-hidden="true">
+        {gifts.map((giftClass) => (
+          <div class={`gift ${giftClass}`}>
+            <div class="face front" />
+            <div class="face back" />
+            <div class="face right" />
+            <div class="face left" />
+            <div class="face top" />
+            <div class="face bottom" />
+            <div class="bow-wrap">
+              <span class="bow-tail t1" />
+              <span class="bow-tail t2" />
+              <span class="bow-loop l1" />
+              <span class="bow-loop l2" />
+              <span class="bow-loop l3" />
+              <span class="bow-loop l4" />
+              <span class="bow-knot" />
+            </div>
+          </div>
+        ))}
+        {pearls.map((p) => (
+          <span
+            class="pearl"
+            style={`left:${p.left}px;bottom:${p.bottom}px;width:${p.size}px;height:${p.size}px`}
+          />
+        ))}
+        {flakes.map((f) => (
+          <span
+            class="flake"
+            style={`left:${f.left}px;bottom:${f.bottom}px;transform:scale(${f.scale})`}
+          >
+            ❄
+          </span>
+        ))}
+      </div>
+    ))
   }
-</script>
+</div>
 
 <style is:global>
   #christmas-decor {
@@ -367,13 +191,261 @@
     color: #86a9d8;
   }
 
-  #gift-canvas {
+  #christmas-decor .corner-gifts {
     position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: 100%;
+    bottom: 2.1rem;
+    width: 260px;
+    height: 220px;
     pointer-events: none;
+    user-select: none;
+    transform-origin: bottom center;
+  }
+
+  #christmas-decor .corner-gifts.left {
+    left: 8px;
+    transform: scaleX(-1) scale(var(--s, 1));
+    animation: gift-float-left 4s ease-in-out infinite;
+  }
+
+  #christmas-decor .corner-gifts.right {
+    right: 8px;
+    transform: scale(var(--s, 1));
+    animation: gift-float-right 4s ease-in-out infinite 0.5s;
+  }
+
+  @keyframes gift-float-left {
+    0%,
+    100% {
+      transform: scaleX(-1) scale(var(--s, 1)) translateY(0);
+    }
+    50% {
+      transform: scaleX(-1) scale(var(--s, 1)) translateY(-8px);
+    }
+  }
+
+  @keyframes gift-float-right {
+    0%,
+    100% {
+      transform: scale(var(--s, 1)) translateY(0);
+    }
+    50% {
+      transform: scale(var(--s, 1)) translateY(-8px);
+    }
+  }
+
+  #christmas-decor .gift {
+    --size: 56px;
+    --half: calc(var(--size) / 2);
+    --ribbon: calc(var(--size) * 0.2);
+    --rib-grad: linear-gradient(90deg, #9e7316, #f7df79, #d4a017, #fff1a8, #9e7316);
+    --rib-grad-v: linear-gradient(180deg, #9e7316, #f7df79, #d4a017, #fff1a8, #9e7316);
+    --bow-border: #c9971c;
+    --bow-bg: radial-gradient(circle at 35% 30%, #fff8cf, #d4a017 65%, #9e7316);
+    --knot-bg: radial-gradient(circle at 35% 30%, #fffbe0, #d4a017 55%, #7a5607);
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    transform-style: preserve-3d;
+  }
+
+  #christmas-decor .gift.red {
+    --c-top: #e03131;
+    --c-front: #b02020;
+    --c-right: #7d1515;
+    --c-left: #c92a2a;
+  }
+
+  #christmas-decor .gift.green {
+    --c-top: #2f9e44;
+    --c-front: #1e7030;
+    --c-right: #144d21;
+    --c-left: #26873b;
+  }
+
+  #christmas-decor .gift.gold {
+    --c-top: #ffd43b;
+    --c-front: #d9a416;
+    --c-right: #a87b08;
+    --c-left: #f0bc26;
+    --rib-grad: linear-gradient(90deg, #7d1515, #e03131, #b02020, #ff6b6b, #7d1515);
+    --rib-grad-v: linear-gradient(180deg, #7d1515, #e03131, #b02020, #ff6b6b, #7d1515);
+    --bow-border: #9e1b1b;
+    --bow-bg: radial-gradient(circle at 35% 30%, #ffa8a8, #c92a2a 65%, #7d1515);
+    --knot-bg: radial-gradient(circle at 35% 30%, #ffc9c9, #c92a2a 55%, #660e0e);
+  }
+
+  #christmas-decor .gift.box-lg {
+    --size: 62px;
+    left: 52px;
+    bottom: 34px;
+    transform: rotateX(-24deg) rotateY(-34deg) rotateZ(-4deg);
+  }
+
+  #christmas-decor .gift.box-sm {
+    --size: 40px;
+    left: 108px;
+    bottom: 132px;
+    transform: rotateX(-22deg) rotateY(32deg) rotateZ(-14deg);
+  }
+
+  #christmas-decor .gift.box-md {
+    --size: 50px;
+    left: 152px;
+    bottom: 72px;
+    transform: rotateX(-22deg) rotateY(-28deg) rotateZ(14deg);
+  }
+
+  #christmas-decor .face {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    border-radius: 3px;
+    backface-visibility: hidden;
+    overflow: hidden;
+  }
+
+  #christmas-decor .face.front {
+    background: linear-gradient(160deg, var(--c-left), var(--c-front));
+    transform: translateZ(var(--half));
+  }
+
+  #christmas-decor .face.back {
+    background: var(--c-right);
+    transform: rotateY(180deg) translateZ(var(--half));
+  }
+
+  #christmas-decor .face.right {
+    background: linear-gradient(160deg, var(--c-front), var(--c-right));
+    transform: rotateY(90deg) translateZ(var(--half));
+  }
+
+  #christmas-decor .face.left {
+    background: linear-gradient(160deg, var(--c-top), var(--c-left));
+    transform: rotateY(-90deg) translateZ(var(--half));
+  }
+
+  #christmas-decor .face.top {
+    background: linear-gradient(135deg, var(--c-top), var(--c-left));
+    transform: rotateX(90deg) translateZ(var(--half));
+    box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.25);
+  }
+
+  #christmas-decor .face.bottom {
+    background: var(--c-right);
+    transform: rotateX(-90deg) translateZ(var(--half));
+    box-shadow: 0 0 18px rgba(0, 0, 0, 0.25);
+  }
+
+  #christmas-decor .face::before,
+  #christmas-decor .face.top::after {
+    content: "";
+    position: absolute;
+    background: var(--rib-grad);
+  }
+
+  #christmas-decor .face::before {
+    width: var(--ribbon);
+    height: 100%;
+    left: 50%;
+    top: 0;
+    transform: translateX(-50%);
+  }
+
+  #christmas-decor .face.top::after {
+    width: 100%;
+    height: var(--ribbon);
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--rib-grad-v);
+  }
+
+  #christmas-decor .bow-wrap {
+    position: absolute;
+    width: var(--size);
+    height: var(--size);
+    transform-style: preserve-3d;
+    transform: rotateX(90deg) translateZ(calc(var(--half) + 2px));
+  }
+
+  #christmas-decor .bow-loop {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--size) * 0.42);
+    height: calc(var(--size) * 0.24);
+    margin-top: calc(var(--size) * -0.12);
+    border: calc(var(--size) * 0.045) solid var(--bow-border);
+    border-radius: 50% 60% 60% 50% / 50% 50% 50% 50%;
+    background: var(--bow-bg);
+    transform-origin: 0% 50%;
+    box-shadow: inset 0 0 6px rgba(0, 0, 0, 0.25), 0 3px 6px rgba(0, 0, 0, 0.22);
+  }
+
+  #christmas-decor .bow-loop.l1 { transform: rotateZ(0deg) rotateY(-38deg) translateZ(2px); }
+  #christmas-decor .bow-loop.l2 { transform: rotateZ(90deg) rotateY(-38deg) translateZ(2px); }
+  #christmas-decor .bow-loop.l3 { transform: rotateZ(180deg) rotateY(-38deg) translateZ(2px); }
+  #christmas-decor .bow-loop.l4 { transform: rotateZ(270deg) rotateY(-38deg) translateZ(2px); }
+
+  #christmas-decor .bow-tail {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--size) * 0.14);
+    height: calc(var(--size) * 0.4);
+    margin-left: calc(var(--size) * -0.07);
+    background: var(--rib-grad);
+    transform-origin: top center;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
+  }
+
+  #christmas-decor .bow-tail.t1 { transform: rotateZ(28deg) translateZ(1px); }
+  #christmas-decor .bow-tail.t2 { transform: rotateZ(-28deg) translateZ(1px); }
+
+  #christmas-decor .bow-knot {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: calc(var(--size) * 0.22);
+    height: calc(var(--size) * 0.22);
+    border-radius: 50%;
+    background: var(--knot-bg);
+    transform: translate(-50%, -50%) translateZ(7px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  }
+
+  #christmas-decor .pearl {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle at 32% 30%, #fffdf0 0%, #f5d97e 30%, #b88b28 75%, #6e4f0d 100%);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+  }
+
+  #christmas-decor .flake {
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    color: #c9a13b;
+    font-size: 26px;
+    line-height: 24px;
+    text-align: center;
+    text-shadow: 0 1px 2px rgba(255, 240, 170, 0.8), 0 1px 3px rgba(0, 0, 0, 0.2);
+  }
+
+  @media (max-width: 32.5rem) {
+    #christmas-decor .corner-gifts {
+      --s: 0.65;
+      bottom: 2.1rem;
+    }
+
+    #christmas-decor .corner-gifts.left {
+      left: -1.25rem;
+    }
+
+    #christmas-decor .corner-gifts.right {
+      right: -1.25rem;
+    }
   }
 
   @media (max-width: 40rem) {
